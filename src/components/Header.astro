@@ -7,7 +7,7 @@ const isCurrent = (href: string) => path === href || path === href.replace(/\/$/
 <header class="site-header" data-scrolled="false">
   <div class="wrap site-header__inner">
     <a href="/" class="site-header__home" aria-label="Team Africa Ventures, home">
-      <Logo idPrefix="hdr" />
+      <Logo />
     </a>
 
     <nav id="site-nav" class="site-nav" aria-label="Main">
@@ -30,7 +30,7 @@ const isCurrent = (href: string) => path === href || path === href.replace(/\/$/
           <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" />
         </svg>
       </button>
-      <a class="btn btn--cta site-header__cta" href="/contact/#founders">Build with us</a>
+      <a class="btn btn--solid btn--cta site-header__cta" href="/contact/#founders">Build with us</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
         <span class="menu-toggle__bars" aria-hidden="true"></span>
         <span class="menu-toggle__text">Menu</span>
@@ -117,20 +117,18 @@ const isCurrent = (href: string) => path === href || path === href.replace(/\/$/
   .site-nav ul {
     display: flex;
     align-items: center;
-    gap: 2.25rem;
+    gap: 2rem;
     list-style: none;
     margin: 0;
     padding: 0;
   }
   .site-nav a {
     font-family: var(--sans);
-    font-size: 0.78rem;
+    font-size: 1rem;
     font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
     text-decoration: none;
     padding-block: 0.4rem;
-    border-bottom: 1px solid transparent;
+    border-bottom: 2px solid transparent;
     transition: border-color 160ms ease;
   }
   .site-nav a:hover,
@@ -147,8 +145,9 @@ const isCurrent = (href: string) => path === href || path === href.replace(/\/$/
   }
   .btn--cta {
     min-height: 2.75rem;
-    padding: 0.55rem 1.1rem;
-    font-size: 0.75rem;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.95rem;
+    white-space: nowrap;
   }
   .theme-toggle {
     display: inline-grid;
@@ -174,22 +173,20 @@ const isCurrent = (href: string) => path === href || path === href.replace(/\/$/
     align-items: center;
     gap: 0.6rem;
     min-height: 2.75rem;
-    padding: 0.4rem 0.9rem;
-    border: 1px solid var(--line-strong);
+    padding: 0.4rem 0.8rem;
+    border: 2px solid var(--line-strong);
     background: transparent;
     color: inherit;
     font-family: var(--sans);
-    font-size: 0.75rem;
-    font-weight: 650;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    font-size: 0.95rem;
+    font-weight: 700;
     cursor: pointer;
   }
   .menu-toggle__bars,
   .menu-toggle__bars::before {
     display: block;
     width: 1rem;
-    height: 1px;
+    height: 2px;
     background: currentColor;
     position: relative;
   }
@@ -233,7 +230,7 @@ const isCurrent = (href: string) => path === href || path === href.replace(/\/$/
     }
     .site-nav a {
       display: block;
-      font-size: 0.9rem;
+      font-size: 1.05rem;
       padding-block: 0.9rem;
       border-bottom: 1px solid var(--line);
     }

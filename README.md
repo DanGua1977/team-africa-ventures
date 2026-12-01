@@ -60,23 +60,21 @@ Railway's older `railway.json` / `railway.toml` config files are deprecated and 
 - **Render, Fly.io or Cloud Run:** deploy the `Dockerfile` as it is. Health check: `GET /healthz`.
 - **Any static host** (Netlify, Cloudflare Pages, Vercel): build command `npm run build`, output folder `dist`. You won't need `server.mjs`.
 
-## Design system (v3, editorial)
+## Design system (v4, flat)
 
-- **Inspiration:** rocket-internet.com. The site is white and typographic:
-  - bold geometric headlines (Urbanist) over serif reading text (Source Serif 4);
-  - tracked small capitals for navigation and buttons, and square outlined buttons;
-  - a two-tone rule over section titles;
-  - a light-grey "what we do" band, outlined stat boxes and a dark footer.
-- **Colour** comes from the TAV mark, plus peach and ember for small accents.
-- **Brand anchors:** navy `#282557`, indigo `#454E9C`, teal `#6AC1B7`, ember `#EA5B31` and peach `#F19D69`.
-- **Light and dark themes:** semantic tokens use `light-dark()`. Any section with the class `.on-dark` stays dark in both themes. The theme button remembers the reader's choice.
+- **Direction:** bold and plain, with no gradients:
+  - one sans family (Urbanist) for headings and reading text;
+  - sentence-case navigation and buttons, square corners, a short heavy bar over section titles;
+  - colour used in whole bands: navy for the record, ember for the closing ask, a dark footer.
+- **Brand anchors:** navy `#282557` and ember `#EA5B31`. Ember is for the seed in the mark, the one primary button and the closing band.
+- **Light and dark themes:** semantic tokens use `light-dark()`. `.band-navy` keeps light text and `.band-ember` keeps dark text in both themes; `.on-dark` stays dark in both. The theme button remembers the reader's choice.
 - **Home page:**
-  - a centred hero with the mark drawing itself, the only animation on the page;
-  - Build, Back and Scale;
-  - the companies, with stats and a grid;
-  - the thesis statement;
-  - "Start here" paths for founders, operators and co-investors.
+  - the headline beside the mark, whose seed grows once on load, the only animation on the page;
+  - the record on navy, with the buyers of our companies;
+  - the companies, as plain rows;
+  - Build, Back and Scale as three ordered steps;
+  - "Start here" paths for founders, operators and co-investors, on ember.
 - **How we build** holds the details: the at-a-glance profile, the studio-versus-fund comparison, commitments, the process and the criteria.
 - **Machine-readable:** `/llms.txt` gives AI assistants a plain-text summary, and every page carries Organization and portfolio schema.
-- **Logo:** the vector mark is in `src/components/Mark.astro`. The Build, Back and Scale icons assemble it one part at a time.
+- **Logo:** the flat vector mark is in `src/components/Mark.astro`: lines in the text colour, a solid ember seed. The process stages on How we build show it one part at a time.
 - **Social card and icons:** run `node scripts/render-brand-assets.mjs` to regenerate them.

@@ -8,7 +8,7 @@ const { cta = true } = Astro.props;
 const year = new Date().getFullYear();
 ---
 {cta && (
-  <section class="cta" aria-labelledby="cta-h">
+  <section class="cta band-ember" aria-labelledby="cta-h">
     <div class="wrap cta__inner">
       <h2 id="cta-h">Know an industry that is ready to be rebuilt?</h2>
       <p class="cta__body">
@@ -56,27 +56,26 @@ const year = new Date().getFullYear();
 <style>
   .cta {
     padding-block: var(--section);
-    text-align: center;
-    border-top: 1px solid var(--line);
   }
   .cta__inner {
     display: grid;
-    justify-items: center;
+    justify-items: start;
     gap: 1.5rem;
   }
   .cta h2 {
-    font-size: var(--step-3);
-    max-width: 18ch;
+    font-size: var(--step-4);
+    letter-spacing: -0.03em;
+    max-width: 16ch;
   }
   .cta__body {
-    color: var(--text-soft);
-    max-width: 44ch;
+    font-size: var(--step-1);
+    line-height: 1.4;
+    max-width: 40ch;
   }
   .cta__actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
     gap: 1.25rem 2rem;
     margin-top: 0.5rem;
   }
@@ -87,14 +86,10 @@ const year = new Date().getFullYear();
     display: grid;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1fr);
     gap: 2.5rem clamp(2rem, 5vw, 4rem);
-    padding-top: 2rem;
-    background:
-      linear-gradient(var(--line-strong), var(--line-strong)) left top / 8rem 3px no-repeat,
-      linear-gradient(var(--line), var(--line)) left 1px / 100% 1px no-repeat;
   }
   .site-footer__brand {
     font-family: var(--sans);
-    font-weight: 700;
+    font-weight: 800;
     font-size: var(--step-2);
     letter-spacing: -0.02em;
     color: var(--ink);
@@ -131,9 +126,7 @@ const year = new Date().getFullYear();
     padding-top: 1.25rem;
     font-size: 0.9rem;
     color: var(--text-soft);
-    background:
-      linear-gradient(var(--line-strong), var(--line-strong)) left top / 8rem 3px no-repeat,
-      linear-gradient(var(--line), var(--line)) left 1px / 100% 1px no-repeat;
+    border-top: 1px solid var(--line);
   }
   @media (max-width: 53.99rem) {
     .site-footer__grid {

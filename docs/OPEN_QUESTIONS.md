@@ -23,3 +23,4 @@ Resolved on 24 Nov 2026: 8 exits, 1,000+ jobs, $50m+ raised, $250m+ value, Twang
 12. **Wider team.** The 2019 list is hidden. Set `SHOW_WIDER_TEAM = true` once you have confirmed who is current.
 13. **LinkedIn.** Add profile URLs for the partners if you want them shown.
 14. **Domain and DNS.** Who controls the teamafricaventures.com DNS? That person needs to point `www` at Railway.
+15. **New mark and the email signatures.** The site now uses the flat mark (heavy lines, solid ember seed). The email signatures installed in November still load the old logo from `public/email/tav-logo.png`, which this change leaves alone. Decide with Wayne whether the flat mark is the logo, then redo the signatures and that file together. Owner: Dan.

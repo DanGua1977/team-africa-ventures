@@ -1,9 +1,9 @@
-/* Team Africa Ventures — design system v3 (editorial).
-   Direction: white, quiet and typographic, after rocket-internet.com — bold geometric headlines,
-   serif reading text, tracked small capitals for navigation and actions, square outlined buttons,
-   two-tone rules over section titles, a light grey band and a dark footer. Colour comes from the
-   TAV mark itself plus a peach accent. Brand anchors: navy #282557, indigo #454E9C, teal #6AC1B7,
-   ember #EA5B31, peach #F19D69. Tokens use light-dark(); .on-dark forces the dark scheme locally. */
+/* Team Africa Ventures — design system v4 (flat).
+   Direction: bold and plain. One sans family, heavy headings, navy and ember, no gradients,
+   sentence-case navigation and buttons, square corners. Colour is used in whole bands:
+   a navy band for the record, an ember band for the closing ask, a dark footer.
+   Brand anchors: navy #282557, ember #EA5B31. Tokens use light-dark(); .on-dark forces the
+   dark scheme locally. */
 
 :root {
   color-scheme: light dark;
@@ -18,7 +18,7 @@
   --ember: #ea5b31;
 
   --bg: light-dark(#ffffff, #111030);
-  --bg-alt: light-dark(#f2f2f5, #19183f);
+  --bg-alt: light-dark(#ecedf5, #19183f);
   --surface: light-dark(#ffffff, #1d1c48);
   --ink: light-dark(#282557, #f1f1fa);
   --text: light-dark(#3f3e5a, #d9d9ea);
@@ -31,9 +31,8 @@
   --focus: light-dark(#5b67e0, #f19d69);
 
   --sans: 'Urbanist Variable', 'Urbanist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
 
-  --step--1: 0.8125rem;
+  --step--1: 0.9375rem;
   --step-0: 1.125rem;
   --step-1: 1.375rem;
   --step-2: clamp(1.6rem, 1.3rem + 1vw, 2rem);
@@ -69,10 +68,10 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: var(--step-0);
-  font-weight: 400;
-  line-height: 1.65;
+  font-weight: 450;
+  line-height: 1.55;
   color: var(--text);
   background: var(--bg);
   font-optical-sizing: auto;
@@ -85,13 +84,13 @@ img, svg { max-width: 100%; }
 h1, h2, h3, h4 {
   margin: 0;
   font-family: var(--sans);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
   color: var(--ink);
   text-wrap: balance;
 }
-h3 { letter-spacing: -0.01em; line-height: 1.25; }
+h3 { font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
 
 p { margin: 0; text-wrap: pretty; }
 
@@ -99,7 +98,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 
-::selection { background: var(--peach); color: var(--night); }
+::selection { background: var(--ember); color: var(--night); }
 
 .wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
 
@@ -118,71 +117,86 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 
 /* Surfaces */
 .on-dark { color-scheme: dark; background: var(--night); color: var(--text); }
-.on-alt { background: linear-gradient(180deg, var(--bg-alt), var(--bg) 92%); }
+.on-alt { background: var(--bg-alt); }
+/* Colour bands. Navy keeps light text in both themes; ember keeps dark text in both. */
+.band-navy { color-scheme: dark; background: var(--navy); color: var(--text); }
+.band-ember {
+  color-scheme: light;
+  background: var(--ember);
+  color: var(--night);
+  --ink: var(--night);
+  --text: var(--night);
+  --text-soft: var(--night);
+  --line: rgba(23, 22, 58, 0.35);
+  --line-strong: var(--night);
+  --btn-bg: var(--night);
+  --btn-ink: #ffffff;
+  --focus: var(--night);
+}
 .section { padding-block: var(--section); }
 
-/* Tracked small capitals: navigation, actions and quiet labels */
+/* Small sans line for quiet labels. */
 .caps {
   font-family: var(--sans);
   font-size: var(--step--1);
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-weight: 700;
 }
 
-/* Two-tone rule over section titles: a short heavy stroke, then a hairline. */
+/* Line above a section title: plain, bold, with a short heavy bar. */
 .label {
   display: block;
-  padding-top: 1.1rem;
-  margin-bottom: 1.4rem;
+  margin-bottom: 1.1rem;
   font-family: var(--sans);
   font-size: var(--step--1);
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-weight: 700;
   color: var(--text-soft);
-  background:
-    linear-gradient(var(--line-strong), var(--line-strong)) left top / 8rem 3px no-repeat,
-    linear-gradient(var(--line), var(--line)) left 1px / 100% 1px no-repeat;
+}
+.label::before {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-bottom: 1rem;
+  background: var(--line-strong);
 }
 
 .h-section { font-size: var(--step-3); max-width: 20ch; }
 
-.lede { font-size: var(--step-1); line-height: 1.55; color: var(--text-soft); max-width: 44ch; }
+.lede { font-size: var(--step-1); line-height: 1.45; color: var(--text-soft); max-width: 44ch; }
 
-/* Buttons: square, outlined, tracked capitals. Targets at least 44px tall. */
+/* Buttons: square, heavy, sentence case. Targets at least 48px tall. */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
   min-height: 3rem;
-  padding: 0.85rem 1.6rem;
-  border: 1px solid var(--line-strong);
+  padding: 0.7rem 1.6rem;
+  border: 2px solid var(--line-strong);
   border-radius: 0;
   background: transparent;
   color: var(--ink);
   font-family: var(--sans);
-  font-size: var(--step--1);
-  font-weight: 650;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 .btn:hover { background: var(--btn-bg); color: var(--btn-ink); }
 .btn--solid { background: var(--btn-bg); color: var(--btn-ink); }
 .btn--solid:hover { background: transparent; color: var(--ink); }
 .btn--ghost { background: transparent; }
+/* The one ember button per view: the primary action. Dark text on ember passes AA. */
+.btn--ember { background: var(--ember); border-color: var(--ember); color: var(--night); }
+.btn--ember:hover { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-ink); }
 
 .link-arrow {
   font-family: var(--sans);
-  font-weight: 650;
-  font-size: var(--step--1);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 1rem;
   text-decoration: none;
   color: var(--ink);
-  border-bottom: 1px solid var(--line-strong);
-  padding-bottom: 0.2rem;
+  border-bottom: 2px solid var(--line-strong);
+  padding-bottom: 0.15rem;
 }
 .link-arrow:hover { color: var(--accent); border-color: var(--accent); }
 
