@@ -189,12 +189,12 @@ test('Bulbshare is listed as an exit to SMG, and Latimer is gone', async ({ page
   await expect(page.locator('main')).not.toContainText('Latimer');
 });
 
-test('JinPay is listed as an exit to Coindirect in 2022', async ({ page }) => {
+test('JinPay is listed as an exit to BVNK in 2022', async ({ page }) => {
   await page.goto('/portfolio/');
   const row = page.locator('.index__row', { hasText: 'JinPay' });
   await expect(row).toHaveCount(1);
   await expect(row).toHaveAttribute('data-exited', 'true');
-  await expect(row).toContainText('Acquired by Coindirect, 2022');
+  await expect(row).toContainText('Acquired by BVNK, 2022');
   await expect(row).toContainText('foreign exchange');
 });
 
@@ -224,7 +224,7 @@ test('home hero offers one action to start a build and one to see the companies'
 test('home record names the acquirers', async ({ page }) => {
   await page.goto('/');
   const record = page.getByRole('region', { name: 'The record so far' });
-  for (const name of ['Groupon', 'Naspers', 'Campaign Monitor', 'Massmart', 'SMG', 'Coindirect']) {
+  for (const name of ['Groupon', 'Naspers', 'Campaign Monitor', 'Massmart', 'SMG', 'BVNK']) {
     await expect(record).toContainText(name);
   }
 });
@@ -234,7 +234,7 @@ test('home lists the exits with their outcomes', async ({ page }) => {
   const companies = page.getByRole('region', { name: 'Companies' });
   await expect(companies.getByRole('listitem').filter({ hasText: 'Twangoo' })).toContainText('Acquired by Groupon');
   await expect(companies.getByRole('listitem').filter({ hasText: 'Bulbshare' })).toContainText('Acquired by Service Management Group');
-  await expect(companies.getByRole('listitem').filter({ hasText: 'JinPay' })).toContainText('Acquired by Coindirect, 2022');
+  await expect(companies.getByRole('listitem').filter({ hasText: 'JinPay' })).toContainText('Acquired by BVNK, 2022');
   await expect(companies.getByRole('link', { name: 'All companies' })).toHaveAttribute('href', '/portfolio/');
 });
 
