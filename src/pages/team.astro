@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import { partners, team, widerTeam, SHOW_WIDER_TEAM, type Person } from '../data/team';
+import { founders, team, widerTeam, SHOW_WIDER_TEAM, type Person } from '../data/team';
 
 const initial = (p: Person) => p.name.trim().charAt(0).toUpperCase();
 ---
@@ -13,11 +13,11 @@ const initial = (p: Person) => p.name.trim().charAt(0).toUpperCase();
     parts={['founder', 'partner']}
   />
 
-  <section class="section" aria-labelledby="partners-h">
+  <section class="section" aria-labelledby="founders-h">
     <div class="wrap">
-      <h2 id="partners-h" class="visually-hidden">Partners</h2>
+      <h2 id="founders-h" class="visually-hidden">Founders</h2>
       <ul class="people">
-        {partners.map((p) => (
+        {founders.map((p) => (
           <li class="person">
             <div class="avatar">
               {p.photo ? (
@@ -60,6 +60,11 @@ const initial = (p: Person) => p.name.trim().charAt(0).toUpperCase();
               <h3>{p.name}</h3>
               <p class="person__role">{p.role}</p>
               {p.bio.map((para) => <p class="person__bio">{para}</p>)}
+              {p.linkedin && (
+                <a class="link-arrow person__link" href={p.linkedin} target="_blank" rel="noopener noreferrer">
+                  {p.name} on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              )}
             </div>
           </li>
         ))}

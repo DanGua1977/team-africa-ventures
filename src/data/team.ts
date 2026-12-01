@@ -11,10 +11,11 @@ export type Person = {
   linkedin?: string; // ⚠ VERIFY — add profile URLs
 };
 
-export const partners: Person[] = [
+// Daniel and Wayne founded Team Africa Ventures together and are listed as its founders (Dan, 1 Dec 2026).
+export const founders: Person[] = [
   {
     name: 'Daniel Guasco',
-    role: 'Partner',
+    role: 'Founder',
     photo: '/images/team/daniel.jpg',
     bio: [
       'Daniel started his first business at 12. He co-founded Twangoo, sold it to Groupon 156 days after founding, and went on to co-run Groupon in South Africa and across Central and Eastern Europe.',
@@ -24,7 +25,7 @@ export const partners: Person[] = [
   },
   {
     name: 'Wayne Gosling',
-    role: 'Partner',
+    role: 'Founder',
     photo: '/images/team/wayne.jpg',
     bio: [
       'Wayne sold his first business while still at university. He co-founded Twangoo, sold it to Groupon and became Groupon’s South African CEO.',
