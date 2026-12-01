@@ -74,6 +74,12 @@ Railway's older `railway.json` / `railway.toml` config files are deprecated and 
   - the companies, as plain rows;
   - Build, Back and Scale as three ordered steps;
   - "Start here" paths for founders, operators and co-investors, on ember.
+- **Motion**, only for readers who allow it (`prefers-reduced-motion: no-preference`):
+  - on load, page titles rise out of a mask and, on the home page, the mark draws its two lines before the seed grows;
+  - blocks below the first section rise into place as they scroll into view, lists item by item;
+  - the record figures count up once, and the buyers' names move past in a band with a pause button;
+  - outline buttons and the "Start here" cards fill from the bottom on hover.
+  - Nothing is hidden without JavaScript: reveals only switch on when a script in the page head adds `js-motion`.
 - **How we build** holds the details: the at-a-glance profile, the studio-versus-fund comparison, commitments, the process and the criteria.
 - **Machine-readable:** `/llms.txt` gives AI assistants a plain-text summary, and every page carries Organization and portfolio schema.
 - **Logo:** the flat vector mark is in `src/components/Mark.astro`: lines in the text colour, a solid ember seed. The process stages on How we build show it one part at a time.
