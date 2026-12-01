@@ -93,14 +93,14 @@ const initial = (p: Person) => p.name.trim().charAt(0).toUpperCase();
     padding-top: 2.5rem;
     border-top: 1px solid var(--line);
   }
-  /* Portrait framed like the seed circle in the mark: a thin gradient ring. */
+  /* Portrait framed like the seed in the mark: a solid ember ring. */
   .avatar {
     position: relative;
     aspect-ratio: 1;
     width: 100%;
     border-radius: 50%;
     padding: 3px;
-    background: linear-gradient(135deg, var(--peach), #5563c9 55%, var(--cyan));
+    background: var(--ember);
   }
   .avatar img,
   .avatar__mono {
@@ -136,10 +136,8 @@ const initial = (p: Person) => p.name.trim().charAt(0).toUpperCase();
     margin-top: 0.5rem;
     margin-bottom: 1.25rem;
     font-family: var(--sans);
-    font-size: 0.78rem;
-    font-weight: 650;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    font-size: 1rem;
+    font-weight: 700;
     color: var(--accent);
   }
   .person__bio {

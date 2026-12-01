@@ -99,7 +99,7 @@ const stageParts: Array<Array<'seed' | 'founder' | 'partner'>> = [
         {stages.map((s, i) => (
           <li class="stage-row">
             <div class="stage-row__art">
-              <Mark parts={stageParts[i]} strokeWidth={4} idPrefix={`ap${i}`} class="stage-row__mark" />
+              <Mark parts={stageParts[i]} class="stage-row__mark" />
             </div>
             <div>
               <p class="stage-row__num">Stage {i + 1}</p>
@@ -157,10 +157,8 @@ const stageParts: Array<Array<'seed' | 'founder' | 'partner'>> = [
   }
   .compare thead th {
     font-family: var(--sans);
-    font-size: 0.75rem;
-    font-weight: 650;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    font-size: 0.95rem;
+    font-weight: 700;
     color: var(--text-soft);
     border-bottom: 3px solid var(--line-strong);
   }

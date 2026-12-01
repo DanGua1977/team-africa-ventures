@@ -30,7 +30,9 @@ Open questions: `docs/OPEN_QUESTIONS.md`.
 - The pages have no horizontal scroll at 390 px (tested).
 
 ## Gotchas
-- Don't use `vector-effect: non-scaling-stroke` on the mark. It breaks the `pathLength` draw animation.
-  Set `strokeWidth` in viewBox units instead.
-- Each `<Mark>` on a page needs a unique `idPrefix`. Otherwise the gradient IDs collide.
+- The mark is flat: lines take the text colour and the seed is always ember. No gradients.
+- Set the mark's `strokeWidth` in viewBox units (the mark is 558 wide), heavier as it gets smaller.
+  Don't use `vector-effect: non-scaling-stroke`.
+- `public/email/tav-logo.png` is loaded by the email signatures already installed. Replacing it changes
+  everyone's signature on the next deploy, so only change it together with new signatures.
 - Railway's `railway.json` and `railway.toml` are deprecated as of 1 Dec 2026. Use the Dockerfile.

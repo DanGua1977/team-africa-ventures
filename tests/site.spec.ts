@@ -165,3 +165,80 @@ test('JinPay is listed as an exit to Coindirect in 2022', async ({ page }) => {
   await expect(row).toContainText('Acquired by Coindirect, 2022');
   await expect(row).toContainText('foreign exchange');
 });
+
+// Flat redesign (Dec 2026): bold flat mark, navy and ember, one sans face, sentence-case controls.
+
+test('the mark is flat: a solid ember seed and no gradients', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('svg linearGradient, svg radialGradient')).toHaveCount(0);
+  const seed = page.locator('.site-header .mark__seed');
+  await expect(seed).toHaveCount(1);
+  expect(await seed.evaluate((el) => getComputedStyle(el).fill)).toBe('rgb(234, 91, 49)');
+});
+
+test('favicon is the flat mark', async ({ request }) => {
+  const svg = await (await request.get('/favicon.svg')).text();
+  expect(svg).not.toContain('Gradient');
+  expect(svg.toLowerCase()).toContain('#ea5b31');
+});
+
+test('home hero offers one action to start a build and one to see the companies', async ({ page }) => {
+  await page.goto('/');
+  const hero = page.locator('.hero');
+  await expect(hero.getByRole('link', { name: 'Build with us' })).toHaveAttribute('href', '/contact/#founders');
+  await expect(hero.getByRole('link', { name: 'See the companies' })).toHaveAttribute('href', '/portfolio/');
+});
+
+test('home record names the acquirers', async ({ page }) => {
+  await page.goto('/');
+  const record = page.getByRole('region', { name: 'The record so far' });
+  for (const name of ['Groupon', 'Naspers', 'Campaign Monitor', 'Massmart', 'SMG', 'Coindirect']) {
+    await expect(record).toContainText(name);
+  }
+});
+
+test('home lists the exits with their outcomes', async ({ page }) => {
+  await page.goto('/');
+  const companies = page.getByRole('region', { name: 'Companies' });
+  await expect(companies.getByRole('listitem').filter({ hasText: 'Twangoo' })).toContainText('Acquired by Groupon');
+  await expect(companies.getByRole('listitem').filter({ hasText: 'Bulbshare' })).toContainText('Acquired by Service Management Group');
+  await expect(companies.getByRole('listitem').filter({ hasText: 'JinPay' })).toContainText('Acquired by Coindirect, 2022');
+  await expect(companies.getByRole('link', { name: 'All companies' })).toHaveAttribute('href', '/portfolio/');
+});
+
+test('home shows how we build as three ordered steps', async ({ page }) => {
+  await page.goto('/');
+  const steps = page.getByRole('region', { name: 'How we build' }).locator('ol > li');
+  await expect(steps).toHaveCount(3);
+  await expect(steps.getByRole('heading', { level: 3 })).toHaveText(['Build', 'Back', 'Scale']);
+});
+
+test('home closes with the start-here paths on the ember band', async ({ page }) => {
+  await page.goto('/');
+  const band = page.locator('section', { has: page.getByRole('navigation', { name: 'Start here' }) });
+  expect(await band.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(234, 91, 49)');
+  await expect(band.getByRole('link', { name: /Operators/ })).toHaveAttribute('href', '/contact/#operators');
+});
+
+test('reading text uses the same sans face as the headings', async ({ page }) => {
+  await page.goto('/approach/');
+  const family = await page.locator('main .lede').first().evaluate((el) => getComputedStyle(el).fontFamily);
+  expect(family).toContain('Urbanist');
+});
+
+test('navigation and buttons are sentence case, not capitals', async ({ page, isMobile }) => {
+  await page.goto('/portfolio/');
+  if (isMobile) await page.getByRole('button', { name: 'Menu' }).click();
+  const nav = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Team' });
+  expect(await nav.evaluate((el) => getComputedStyle(el).textTransform)).toBe('none');
+  const button = page.getByRole('button', { name: /Exits/ });
+  expect(await button.evaluate((el) => getComputedStyle(el).textTransform)).toBe('none');
+});
+
+test('the hero mark animates once, and not at all with reduced motion', async ({ page }) => {
+  await page.goto('/');
+  const seed = page.locator('.hero .mark__seed');
+  expect(await seed.evaluate((el) => getComputedStyle(el).animationName)).not.toBe('none');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  expect(await seed.evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
+});

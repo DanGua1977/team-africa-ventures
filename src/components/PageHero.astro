@@ -1,5 +1,5 @@
 ---
-// Inner-page header: white, typographic, with the two-tone rule and a thin vertical connector.
+// Inner-page header: plain and typographic, a short bar, a label and a heavy title.
 interface Props {
   label: string;
   title: string;
@@ -16,14 +16,13 @@ const { label, title, intro } = Astro.props;
     {intro && <p class="lede page-hero__intro">{intro}</p>}
     <slot />
   </div>
-  <span class="page-hero__line" aria-hidden="true"></span>
 </section>
 
 <style>
   .page-hero {
     position: relative;
     padding-top: calc(var(--header-h) + clamp(3.5rem, 8vw, 6rem));
-    padding-bottom: clamp(4rem, 8vw, 6rem);
+    padding-bottom: clamp(3rem, 6vw, 4.5rem);
   }
   .page-hero h1 {
     font-size: var(--step-4);
@@ -32,13 +31,5 @@ const { label, title, intro } = Astro.props;
   }
   .page-hero__intro {
     margin-top: 1.75rem;
-  }
-  .page-hero__line {
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    width: 1px;
-    height: clamp(2.5rem, 5vw, 4rem);
-    background: var(--line-strong);
   }
 </style>
