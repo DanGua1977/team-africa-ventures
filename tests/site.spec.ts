@@ -242,3 +242,92 @@ test('the hero mark animates once, and not at all with reduced motion', async ({
   await page.emulateMedia({ reducedMotion: 'reduce' });
   expect(await seed.evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
 });
+
+// Motion (Dec 2026): the pages move, but only for readers who allow motion, and never hide content
+// from readers without JavaScript.
+
+test('the hero mark draws its lines before the seed appears', async ({ page }) => {
+  await page.goto('/');
+  for (const part of ['.mark__founder', '.mark__partner']) {
+    const name = await page.locator(`.hero ${part}`).evaluate((el) => getComputedStyle(el).animationName);
+    expect(name).not.toBe('none');
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const still = await page.locator('.hero .mark__founder').evaluate((el) => getComputedStyle(el).animationName);
+  expect(still).toBe('none');
+});
+
+test('page titles rise into place on load', async ({ page }) => {
+  for (const path of ['/', '/approach/']) {
+    await page.goto(path);
+    const name = await page.locator('h1').evaluate((el) => getComputedStyle(el).animationName);
+    expect(name).not.toBe('none');
+  }
+});
+
+test('sections below the fold reveal as they scroll into view', async ({ page }) => {
+  await page.goto('/');
+  const heading = page.getByRole('heading', { name: 'Companies', exact: true });
+  await expect(heading).toHaveAttribute('data-reveal', '');
+  await expect(heading).not.toHaveClass(/is-in/);
+  await heading.scrollIntoViewIfNeeded();
+  await expect(heading).toHaveClass(/is-in/);
+});
+
+test('with reduced motion nothing is hidden and nothing waits to be revealed', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('[data-reveal]')).toHaveCount(0);
+  const title = await page.locator('h1').evaluate((el) => getComputedStyle(el).animationName);
+  expect(title).toBe('none');
+});
+
+test('without JavaScript every section is visible straight away', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  await page.goto('/');
+  const heading = page.getByRole('heading', { name: 'Companies', exact: true });
+  const style = await heading.evaluate((el) => {
+    const s = getComputedStyle(el);
+    return { opacity: s.opacity, clip: s.clipPath, transform: s.transform };
+  });
+  expect(style).toEqual({ opacity: '1', clip: 'none', transform: 'none' });
+  await context.close();
+});
+
+test('record figures count up when they scroll into view and land on the real values', async ({ page }) => {
+  await page.goto('/');
+  const figures = page.locator('.ledger dd');
+  await figures.first().scrollIntoViewIfNeeded();
+  await expect(figures.last()).toHaveAttribute('data-counted', 'done');
+  await expect(figures).toHaveText(['18', '8', '1,000+', '$50m+', '$250m+']);
+});
+
+test('record figures do not count for readers who prefer reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const figures = page.locator('.ledger dd');
+  await figures.first().scrollIntoViewIfNeeded();
+  await expect(figures).toHaveText(['18', '8', '1,000+', '$50m+', '$250m+']);
+  await expect(page.locator('.ledger dd[data-counted]')).toHaveCount(0);
+});
+
+test('buyers scroll past in a band that can be paused, and screen readers get one plain sentence', async ({ page }) => {
+  await page.goto('/');
+  const band = page.locator('.marquee');
+  await expect(band).toHaveAttribute('aria-hidden', 'true');
+  const track = band.locator('.marquee__track');
+  expect(await track.evaluate((el) => getComputedStyle(el).animationName)).not.toBe('none');
+  const pause = page.getByRole('button', { name: 'Pause the moving names' });
+  await pause.click();
+  await expect(pause).toHaveAttribute('aria-pressed', 'true');
+  expect(await track.evaluate((el) => getComputedStyle(el).animationPlayState)).toBe('paused');
+  await expect(page.locator('.buyers__sentence')).toContainText('Our companies have been bought by Groupon');
+});
+
+test('the moving band is replaced by the plain sentence under reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('.marquee')).toBeHidden();
+  await expect(page.locator('.buyers__names')).toBeVisible();
+});
