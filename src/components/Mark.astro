@@ -8,7 +8,7 @@ interface Props {
   parts?: Array<'seed' | 'founder' | 'partner'>;
   /** Line weight in viewBox units (the mark is 558 wide). Go heavier as the mark gets smaller. */
   strokeWidth?: number;
-  /** Play the one load animation: the seed grows from nothing. */
+  /** Play the load animation: the two lines draw themselves, then the seed grows. */
   animate?: boolean;
   class?: string;
   title?: string;
@@ -39,10 +39,12 @@ const has = (p: 'seed' | 'founder' | 'partner') => parts.includes(p);
     <path
       class:list={['mark__founder', { 'mark__ghost': !has('founder') }]}
       d="M186 366 A180 180 0 1 1 366 186 L366 366 Z"
+      pathLength="1"
     />
     <path
       class:list={['mark__partner', { 'mark__ghost': !has('partner') }]}
       d="M195.03 129.72 A180 180 0 1 1 195.03 242.28"
+      pathLength="1"
     />
   </g>
   <circle class:list={['mark__seed', { 'mark__ghost': !has('seed') }]} cx="186" cy="186" r="62" />
@@ -63,10 +65,27 @@ const has = (p: 'seed' | 'founder' | 'partner') => parts.includes(p);
     fill: currentColor;
   }
   @media (prefers-reduced-motion: no-preference) {
+    /* pathLength is 1 on both lines, so a dash of 1 is the whole line. */
+    .mark--animate .mark__founder,
+    .mark--animate .mark__partner {
+      stroke-dasharray: 1;
+      animation: mark-draw 1100ms cubic-bezier(0.6, 0, 0.2, 1) 150ms both;
+    }
+    .mark--animate .mark__partner {
+      animation-delay: 450ms;
+    }
     .mark--animate .mark__seed {
       transform-box: fill-box;
       transform-origin: center;
-      animation: mark-seed 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 300ms both;
+      animation: mark-seed 800ms cubic-bezier(0.2, 0.8, 0.2, 1) 1200ms both;
+    }
+  }
+  @keyframes mark-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
     }
   }
   @keyframes mark-seed {

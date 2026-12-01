@@ -56,7 +56,18 @@ const steps = [
           </div>
         ))}
       </dl>
-      <p class="record__buyers">Our companies have been bought by {acquirerList}.</p>
+      <p class="buyers__sentence">
+        Our companies have been bought by<span class="buyers__names"> {acquirerList}.</span>
+      </p>
+    </div>
+    <!-- The same names, moving. Hidden from screen readers, who get the sentence above. -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        {[0, 1].map(() => acquirers.map((name) => <span class="marquee__item">{name}</span>))}
+      </div>
+    </div>
+    <div class="wrap marquee__controls">
+      <button class="marquee__toggle" type="button" aria-pressed="false" hidden>Pause the moving names</button>
     </div>
   </section>
 
@@ -116,6 +127,58 @@ const steps = [
     </div>
   </section>
 </Base>
+
+<script>
+  const motionOk = document.documentElement.classList.contains('js-motion');
+
+  // Record figures count up from zero the first time the record scrolls into view.
+  // The real value stays in the page until then, and is what the count lands on.
+  const figures = Array.from(document.querySelectorAll<HTMLElement>('.ledger dd'));
+  if (motionOk && figures.length) {
+    const parsed = figures.map((el) => {
+      const text = el.textContent ?? '';
+      const match = text.match(/^(\D*)([\d,]+)(.*)$/);
+      return match ? { el, text, prefix: match[1], value: Number(match[2].replace(/,/g, '')), suffix: match[3] } : null;
+    });
+    const format = new Intl.NumberFormat('en-US');
+    const run = () => {
+      const start = performance.now();
+      const duration = 1400;
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        parsed.forEach((p) => {
+          if (p) p.el.textContent = t < 1 ? `${p.prefix}${format.format(Math.round(p.value * eased))}${p.suffix}` : p.text;
+        });
+        if (t < 1) requestAnimationFrame(tick);
+        else figures.forEach((el) => el.setAttribute('data-counted', 'done'));
+      };
+      requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          run();
+        }
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(figures[0].closest('dl')!);
+  }
+
+  // The buyers band can be paused: it moves for longer than five seconds.
+  const band = document.querySelector<HTMLElement>('.marquee');
+  const pause = document.querySelector<HTMLButtonElement>('.marquee__toggle');
+  if (band && pause) {
+    pause.hidden = false;
+    pause.addEventListener('click', () => {
+      const paused = band.dataset.paused !== 'true';
+      band.dataset.paused = String(paused);
+      pause.setAttribute('aria-pressed', String(paused));
+    });
+  }
+</script>
 
 <style>
   /* Hero: the headline and the mark, side by side. */
@@ -200,7 +263,7 @@ const steps = [
     line-height: 1.35;
     color: var(--text);
   }
-  .record__buyers {
+  .buyers__sentence {
     margin-top: clamp(3rem, 6vw, 4.5rem);
     padding-top: 1.5rem;
     border-top: 1px solid var(--line);
@@ -208,6 +271,76 @@ const steps = [
     font-size: var(--step-1);
     line-height: 1.4;
     color: var(--text);
+  }
+  /* The buyers band. Without motion it is not shown and the sentence carries the names. */
+  .marquee,
+  .marquee__controls {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .buyers__names {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+    .marquee {
+      display: block;
+      overflow: hidden;
+      margin-top: 1.25rem;
+    }
+    .marquee__controls {
+      display: block;
+      margin-top: 1.25rem;
+    }
+    .marquee__track {
+      display: flex;
+      width: max-content;
+      animation: marquee 36s linear infinite;
+    }
+    .marquee:hover .marquee__track,
+    .marquee[data-paused='true'] .marquee__track {
+      animation-play-state: paused;
+    }
+  }
+  .marquee__item {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 800;
+    font-size: clamp(2.75rem, 1.4rem + 5.5vw, 6rem);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+  /* The seed, between names. */
+  .marquee__item::after {
+    content: '';
+    width: 0.3em;
+    height: 0.3em;
+    margin-inline: 0.45em;
+    border-radius: 50%;
+    background: var(--ember);
+  }
+  .marquee__toggle {
+    padding: 0.5rem 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    cursor: pointer;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
   }
 
   /* Companies: plain rows, name on the left, what happened on the right. */
@@ -313,6 +446,25 @@ const steps = [
   .path:hover {
     background: var(--night);
     color: #fff;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* The card fills from the bottom and its action slides forward. */
+    .path {
+      box-shadow: inset 0 0 0 0 var(--night);
+      transition:
+        box-shadow 380ms cubic-bezier(0.2, 0.7, 0.2, 1),
+        color 200ms ease;
+    }
+    .path:hover {
+      background: transparent;
+      box-shadow: inset 0 -40rem 0 0 var(--night);
+    }
+    .path__cta {
+      transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .path:hover .path__cta {
+      transform: translateX(0.5rem);
+    }
   }
 
   @media (max-width: 63.99rem) {

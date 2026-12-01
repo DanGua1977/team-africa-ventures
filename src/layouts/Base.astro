@@ -89,6 +89,12 @@ const jsonLd = {
         }
       } catch (e) {}
     </script>
+    <!-- Allow scroll reveals only when the reader allows motion and the browser can observe scrolling. -->
+    <script is:inline>
+      if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        document.documentElement.classList.add('js-motion');
+      }
+    </script>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
@@ -98,5 +104,44 @@ const jsonLd = {
       <slot />
     </main>
     <Footer cta={footerCta} />
+    <script>
+      // Scroll reveals. Every block after a page's first section rises into place as it enters the
+      // view; lists and grids reveal item by item. Blocks already on screen at load are left alone,
+      // so nothing flashes, and blocks above the view (after a jump to an anchor) show at once.
+      if (document.documentElement.classList.contains('js-motion')) {
+        const targets: HTMLElement[] = [];
+        const wraps = document.querySelectorAll<HTMLElement>('main > section:not(:first-of-type) .wrap, main > section:not(:first-of-type) .marquee');
+        wraps.forEach((wrap) => {
+          const blocks = wrap.classList.contains('marquee') ? [wrap] : (Array.from(wrap.children) as HTMLElement[]);
+          blocks.forEach((el) => {
+            const items = el.matches('ul, ol, dl') ? (Array.from(el.children) as HTMLElement[]) : [];
+            if (items.length > 1) {
+              items.forEach((item, i) => {
+                item.style.setProperty('--i', String(i % 4));
+                targets.push(item);
+              });
+            } else {
+              targets.push(el);
+            }
+          });
+        });
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+                entry.target.classList.add('is-in');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px' },
+        );
+        targets.forEach((el) => {
+          if (el.getBoundingClientRect().top < window.innerHeight) return;
+          el.setAttribute('data-reveal', '');
+          io.observe(el);
+        });
+      }
+    </script>
   </body>
 </html>
