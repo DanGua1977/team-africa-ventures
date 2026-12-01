@@ -4,7 +4,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
-import { partners } from '../data/team';
+import { founders } from '../data/team';
 import { portfolio } from '../data/portfolio';
 
 interface Props {
@@ -36,7 +36,7 @@ const jsonLd = {
       address: { '@type': 'PostalAddress', addressLocality: 'Cape Town', addressCountry: 'ZA' },
       areaServed: 'Worldwide',
       knowsAbout: ['Venture studio', 'AI-first companies', 'Early-stage investing', 'Service automation'],
-      founder: partners.map((p) => ({ '@type': 'Person', name: p.name, jobTitle: p.role })),
+      founder: founders.map((p) => ({ '@type': 'Person', name: p.name, jobTitle: p.role })),
       slogan: 'We build AI-first companies that replace service incumbents.',
     },
     {

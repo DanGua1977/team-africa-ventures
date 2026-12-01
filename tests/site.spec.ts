@@ -108,6 +108,38 @@ test('team bios describe outside businesses generically, without naming them', a
   await expect(page.locator('main')).not.toContainText('Automaiq');
 });
 
+test('team page shows Daniel Guasco and Wayne Gosling under Founders, each titled Partner', async ({ page, request }) => {
+  await page.goto('/team/');
+  await expect(page.getByRole('heading', { name: 'Founders', level: 2 })).toBeVisible();
+  const founders = page.getByRole('region', { name: 'Founders' }).getByRole('listitem');
+  await expect(founders).toHaveCount(2);
+  for (const name of ['Daniel Guasco', 'Wayne Gosling']) {
+    const card = founders.filter({ has: page.getByRole('heading', { name }) });
+    await expect(card.locator('.person__role')).toHaveText('Partner');
+  }
+  const llms = await (await request.get('/llms.txt')).text();
+  expect(llms).toContain('Daniel Guasco, Founder and Partner');
+  expect(llms).toContain('Wayne Gosling, Founder and Partner');
+});
+
+test('studio team lists Igor Miazek and Tala Flaifel with a summary and their LinkedIn profiles', async ({ page }) => {
+  await page.goto('/team/');
+  const crew = page.getByRole('region', { name: 'A small team, by design.' }).getByRole('listitem');
+  const people = [
+    { name: 'Igor Miazek', url: 'https://www.linkedin.com/in/igormiazek/' },
+    { name: 'Tala Flaifel', url: 'https://www.linkedin.com/in/tala-flaifel/' },
+  ];
+  for (const p of people) {
+    const card = crew.filter({ has: page.getByRole('heading', { name: p.name }) });
+    await expect(card).toHaveCount(1);
+    await expect(card.locator('.person__bio')).not.toHaveText('');
+    const link = card.getByRole('link', { name: `${p.name} on LinkedIn (opens in a new tab)` });
+    await expect(link).toHaveAttribute('href', p.url);
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', /noopener/);
+  }
+});
+
 test('email signature logo is served as a PNG for mail clients', async ({ request }) => {
   const res = await request.get('/email/tav-logo.png');
   expect(res.status()).toBe(200);
