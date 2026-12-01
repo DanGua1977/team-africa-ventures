@@ -108,6 +108,19 @@ test('team bios describe outside businesses generically, without naming them', a
   await expect(page.locator('main')).not.toContainText('Automaiq');
 });
 
+test('team page names Daniel Guasco and Wayne Gosling as the founders', async ({ page, request }) => {
+  await page.goto('/team/');
+  const founders = page.getByRole('region', { name: 'Founders' }).getByRole('listitem');
+  await expect(founders).toHaveCount(2);
+  for (const name of ['Daniel Guasco', 'Wayne Gosling']) {
+    const card = founders.filter({ has: page.getByRole('heading', { name }) });
+    await expect(card.locator('.person__role')).toHaveText('Founder');
+  }
+  const llms = await (await request.get('/llms.txt')).text();
+  expect(llms).toContain('Daniel Guasco, Founder');
+  expect(llms).toContain('Wayne Gosling, Founder');
+});
+
 test('email signature logo is served as a PNG for mail clients', async ({ request }) => {
   const res = await request.get('/email/tav-logo.png');
   expect(res.status()).toBe(200);
