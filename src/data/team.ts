@@ -11,7 +11,9 @@ export type Person = {
   linkedin?: string; // ⚠ VERIFY — add profile URLs
 };
 
-export const partners: Person[] = [
+// Daniel and Wayne founded Team Africa Ventures together. Shown under "Founders", each titled
+// Partner (Dan, 1 Dec 2026).
+export const founders: Person[] = [
   {
     name: 'Daniel Guasco',
     role: 'Partner',
@@ -40,6 +42,26 @@ export const team: Person[] = [
     name: 'Aretha',
     role: 'Finance and operations',
     bio: ['Aretha runs finance and operations across Team Africa Ventures and its companies.'],
+  },
+  // Igor and Tala: added at Dan's request, 1 Dec 2026. LinkedIn URLs from Dan. Surnames from those
+  // URLs and Igor's work email. Summaries from Dan's meeting notes with each of them (Jul-Oct 2026);
+  // their LinkedIn pages could not be read automatically.
+  // ⚠ VERIFY — titles and summaries with Igor and Tala before the domain goes live; add photos.
+  {
+    name: 'Igor Miazek',
+    role: 'Engineering and architecture',
+    bio: [
+      'Igor works on architecture, security and data engineering for studio builds, and joins client calls when the work gets technical.',
+    ],
+    linkedin: 'https://www.linkedin.com/in/igormiazek/',
+  },
+  {
+    name: 'Tala Flaifel',
+    role: 'AI engineering',
+    bio: [
+      'Tala builds the studio\'s AI tools, from lead generation to proposal builders and partner systems, taking each from first prototype to production.',
+    ],
+    linkedin: 'https://www.linkedin.com/in/tala-flaifel/',
   },
 ];
 
