@@ -398,6 +398,18 @@ test('the moving band is replaced by the plain sentence under reduced motion', a
 // Buyer logos (Dec 2026): served by Logo.dev when a publishable key is set at build time.
 // Tests never call Logo.dev: the test build has no key, so the band shows names.
 
+test('Massmart is shown as part of Walmart wherever WumDrop\'s sale is described', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.buyers__sentence')).toContainText('Massmart (Walmart)');
+  await page.goto('/portfolio/');
+  await expect(page.locator('.index__row', { hasText: 'WumDrop' })).toContainText('Acquired by Massmart (Walmart)');
+});
+
+test('the Logo.dev credit is not shown in the record band', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.marquee__controls a')).toHaveCount(0);
+});
+
 test('the security policy allows logo images from Logo.dev and nothing else new', async ({ request }) => {
   const csp = (await request.get('/')).headers()['content-security-policy'];
   expect(csp).toContain("img-src 'self' data: https://img.logo.dev");
