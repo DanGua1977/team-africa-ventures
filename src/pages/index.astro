@@ -143,6 +143,21 @@ const steps = [
 <script>
   const motionOk = document.documentElement.classList.contains('js-motion');
 
+  // A buyer logo Logo.dev cannot serve is removed, so the band shows the name rather than a
+  // broken image. Catches logos that failed before this ran and any that fail later.
+  const dropLogo = (img: HTMLImageElement) => img.remove();
+  document.querySelectorAll<HTMLImageElement>('.marquee__logo').forEach((img) => {
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) dropLogo(img);
+  });
+  document.addEventListener(
+    'error',
+    (event) => {
+      const el = event.target;
+      if (el instanceof HTMLImageElement && el.classList.contains('marquee__logo')) dropLogo(el);
+    },
+    true,
+  );
+
   // Record figures count up from zero the first time the record scrolls into view.
   // The real value stays in the page until then, and is what the count lands on.
   const figures = Array.from(document.querySelectorAll<HTMLElement>('.ledger dd'));
