@@ -9,9 +9,9 @@ const featuredNames = ['Twangoo', '5 Ounces', 'Glambox', 'Conversio', 'Click2Sur
 const featured = featuredNames.map((n) => portfolio.find((c) => c.name === n)!);
 const acquirerList = new Intl.ListFormat('en-GB', { style: 'long', type: 'conjunction' }).format(acquirers);
 // With a Logo.dev key the band shows the larger buyers with their logos; without one, every buyer by name.
-const logosOn = buyerLogos.every((b) => logoUrl(b.domain));
+const logosOn = buyerLogos.some((b) => b.domain && logoUrl(b.domain));
 const bandItems = logosOn
-  ? buyerLogos.map((b) => ({ name: b.name, logo: logoUrl(b.domain) }))
+  ? buyerLogos.map((b) => ({ name: b.name, logo: b.domain ? logoUrl(b.domain) : null }))
   : acquirers.map((name) => ({ name, logo: null as string | null }));
 
 // A real sequence: each step follows the one before it.

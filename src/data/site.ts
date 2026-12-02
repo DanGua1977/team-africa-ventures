@@ -46,13 +46,14 @@ export const acquirers = ['Groupon', 'Naspers', 'Campaign Monitor', 'Massmart', 
 
 // The larger buyers, shown as logos in the home page band (Dan, 2 Dec 2026). Logos are served by
 // Logo.dev from each company's own domain; they identify the buyers and imply no endorsement.
-// BVNK is named in the sentence only. Logo.dev's free plan needs a visible credit link, which the
-// band shows whenever logos are on.
-export const buyerLogos: Array<{ name: string; domain: string }> = [
+// Massmart has no logo: massmart.co.za now returns Walmart's spark (Walmart owns Massmart), which
+// would credit the wrong company (checked live, 2 Dec 2026). Logo.dev's free plan needs a visible
+// credit link, which the band shows whenever logos are on.
+export const buyerLogos: Array<{ name: string; domain: string | null }> = [
   { name: 'Groupon', domain: 'groupon.com' },
   { name: 'Naspers', domain: 'naspers.com' },
   { name: 'Campaign Monitor', domain: 'campaignmonitor.com' },
-  { name: 'Massmart', domain: 'massmart.co.za' },
+  { name: 'Massmart', domain: null },
   { name: 'SMG', domain: 'smg.com' },
 ];
 
