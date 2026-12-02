@@ -71,7 +71,7 @@ const steps = [
         {[0, 1].map(() =>
           bandItems.map((b) => (
             <span class="marquee__item">
-              {b.logo && <img class="marquee__logo" src={b.logo} alt="" width="64" height="64" loading="lazy" decoding="async" />}
+              {b.logo && <img class="marquee__logo" src={b.logo} alt="" width="64" height="64" decoding="async" />}
               {b.name}
             </span>
           )),
@@ -145,18 +145,20 @@ const steps = [
 
   // A buyer logo Logo.dev cannot serve is removed, so the band shows the name rather than a
   // broken image. Catches logos that failed before this ran and any that fail later.
+  // A logo shows only once it has loaded, so a slow one never sits as an empty white tile.
   const dropLogo = (img: HTMLImageElement) => img.remove();
+  const showLogo = (img: HTMLImageElement) => img.classList.add('is-loaded');
   document.querySelectorAll<HTMLImageElement>('.marquee__logo').forEach((img) => {
-    if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) dropLogo(img);
+    if (!img.complete || !img.getAttribute('src')) return;
+    if (img.naturalWidth > 0) showLogo(img);
+    else dropLogo(img);
   });
-  document.addEventListener(
-    'error',
-    (event) => {
-      const el = event.target;
-      if (el instanceof HTMLImageElement && el.classList.contains('marquee__logo')) dropLogo(el);
-    },
-    true,
-  );
+  const onLogo = (handle: (img: HTMLImageElement) => void) => (event: Event) => {
+    const el = event.target;
+    if (el instanceof HTMLImageElement && el.classList.contains('marquee__logo')) handle(el);
+  };
+  document.addEventListener('load', onLogo(showLogo), true);
+  document.addEventListener('error', onLogo(dropLogo), true);
 
   // Record figures count up from zero the first time the record scrolls into view.
   // The real value stays in the page until then, and is what the count lands on.
@@ -363,6 +365,13 @@ const steps = [
     background: #fff;
     border-radius: 0.12em;
     object-fit: contain;
+  }
+  /* With scripts on, a logo appears once it has loaded (see the script above). */
+  :global(.js-motion .marquee__logo:not(.is-loaded)) {
+    opacity: 0;
+  }
+  :global(.js-motion .marquee__logo) {
+    transition: opacity 0.3s ease;
   }
   .marquee__controls {
     gap: 0.5rem 2rem;
