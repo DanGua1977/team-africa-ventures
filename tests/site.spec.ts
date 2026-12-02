@@ -375,3 +375,19 @@ test('the moving band is replaced by the plain sentence under reduced motion', a
   await expect(page.locator('.marquee')).toBeHidden();
   await expect(page.locator('.buyers__names')).toBeVisible();
 });
+
+// Buyer logos (Dec 2026): served by Logo.dev when a publishable key is set at build time.
+// Tests never call Logo.dev: the test build has no key, so the band shows names.
+
+test('the security policy allows logo images from Logo.dev and nothing else new', async ({ request }) => {
+  const csp = (await request.get('/')).headers()['content-security-policy'];
+  expect(csp).toContain("img-src 'self' data: https://img.logo.dev");
+  expect(csp).toContain("default-src 'self'");
+});
+
+test('without a Logo.dev key the buyers band shows names and no Logo.dev credit', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.marquee img')).toHaveCount(0);
+  await expect(page.locator('.marquee__item').first()).toHaveText('Groupon');
+  await expect(page.getByRole('link', { name: /Logo\.dev/ })).toHaveCount(0);
+});
