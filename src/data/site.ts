@@ -40,8 +40,9 @@ export const stats: Stat[] = [
 
 // Buyers of our companies, in the order the sales happened to be listed on the portfolio page.
 // Source: the `outcome` of each exited company in src/data/portfolio.ts. Click2Sure's buyer is
-// not named there, so it is left out here too.
-export const acquirers = ['Groupon', 'Naspers', 'Campaign Monitor', 'Massmart', 'SMG', 'BVNK'];
+// not named there, so it is left out here too. BVNK bought JinPay's licences, not the company, so it is
+// not listed (Dan, 2 Dec 2026).
+export const acquirers = ['Groupon', 'Naspers', 'Campaign Monitor', 'Massmart', 'SMG'];
 
 // Who the site is for. Each path lands on the matching part of the contact page.
 export const audiences = [
