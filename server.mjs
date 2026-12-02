@@ -99,6 +99,13 @@ const server = createServer((req, res) => {
     return res.end('ok');
   }
 
+  // One address for search engines: the bare domain moves permanently to www.
+  const host = (req.headers.host || '').toLowerCase().replace(/:\d+$/, '');
+  if (host === 'teamafricaventures.com') {
+    res.writeHead(301, { Location: `https://www.teamafricaventures.com${path}${url.search}` });
+    return res.end();
+  }
+
   const full = fileFor(path);
   if (!full) {
     res.writeHead(400);

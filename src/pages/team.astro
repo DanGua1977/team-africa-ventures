@@ -2,10 +2,19 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { founders, team, widerTeam, SHOW_WIDER_TEAM, type Person } from '../data/team';
+import { site as siteData } from '../data/site';
 
 const initial = (p: Person) => p.name.trim().charAt(0).toUpperCase();
+// Each person in structured data, linked to TAV and to their LinkedIn profile where we have one.
+const people = [...founders, ...team].map((p) => ({
+  '@type': 'Person',
+  name: p.name,
+  jobTitle: p.role,
+  worksFor: { '@id': `${siteData.url}/#org` },
+  ...(p.linkedin ? { sameAs: [p.linkedin] } : {}),
+}));
 ---
-<Base title="Team" description="The operators behind Team Africa Ventures: the founders of Twangoo and former leaders of Groupon South Africa, now building AI-first companies.">
+<Base schema={people} title="Team" description="The operators behind Team Africa Ventures: the founders of Twangoo and former leaders of Groupon South Africa, now building AI-first companies.">
   <PageHero
     label="Team"
     title="Operators first, investors second."
