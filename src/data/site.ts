@@ -43,6 +43,26 @@ export const stats: Stat[] = [
 // not named there, so it is left out here too.
 export const acquirers = ['Groupon', 'Naspers', 'Campaign Monitor', 'Massmart', 'SMG', 'BVNK'];
 
+// The larger buyers, shown as logos in the home page band (Dan, 2 Dec 2026). Logos are served by
+// Logo.dev from each company's own domain; they identify the buyers and imply no endorsement.
+// BVNK is named in the sentence only. Logo.dev's free plan needs a visible credit link, which the
+// band shows whenever logos are on.
+export const buyerLogos: Array<{ name: string; domain: string }> = [
+  { name: 'Groupon', domain: 'groupon.com' },
+  { name: 'Naspers', domain: 'naspers.com' },
+  { name: 'Campaign Monitor', domain: 'campaignmonitor.com' },
+  { name: 'Massmart', domain: 'massmart.co.za' },
+  { name: 'SMG', domain: 'smg.com' },
+];
+
+/** Logo.dev image URL for a domain, or null when no key is set (the band then shows names). */
+export function logoUrl(domain: string): string | null {
+  const key = import.meta.env.PUBLIC_LOGO_DEV_KEY;
+  if (!key) return null;
+  const params = new URLSearchParams({ token: key, size: '128', format: 'png', retina: 'true', greyscale: 'true' });
+  return `https://img.logo.dev/${domain}?${params}`;
+}
+
 // Who the site is for. Each path lands on the matching part of the contact page.
 export const audiences = [
   {

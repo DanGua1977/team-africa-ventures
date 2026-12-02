@@ -1,13 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 import Mark from '../components/Mark.astro';
-import { stats, audiences, acquirers } from '../data/site';
+import { stats, audiences, acquirers, buyerLogos, logoUrl } from '../data/site';
 import { portfolio } from '../data/portfolio';
 
 // The eight exits first, then two companies still being built.
 const featuredNames = ['Twangoo', '5 Ounces', 'Glambox', 'Conversio', 'Click2Sure', 'WumDrop', 'Bulbshare', 'JinPay', 'Lula', 'Hyperli'];
 const featured = featuredNames.map((n) => portfolio.find((c) => c.name === n)!);
 const acquirerList = new Intl.ListFormat('en-GB', { style: 'long', type: 'conjunction' }).format(acquirers);
+// With a Logo.dev key the band shows the larger buyers with their logos; without one, every buyer by name.
+const logosOn = buyerLogos.every((b) => logoUrl(b.domain));
+const bandItems = logosOn
+  ? buyerLogos.map((b) => ({ name: b.name, logo: logoUrl(b.domain) }))
+  : acquirers.map((name) => ({ name, logo: null as string | null }));
 
 // A real sequence: each step follows the one before it.
 const steps = [
@@ -63,11 +68,23 @@ const steps = [
     <!-- The same names, moving. Hidden from screen readers, who get the sentence above. -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track">
-        {[0, 1].map(() => acquirers.map((name) => <span class="marquee__item">{name}</span>))}
+        {[0, 1].map(() =>
+          bandItems.map((b) => (
+            <span class="marquee__item">
+              {b.logo && <img class="marquee__logo" src={b.logo} alt="" width="64" height="64" loading="lazy" decoding="async" />}
+              {b.name}
+            </span>
+          )),
+        )}
       </div>
     </div>
     <div class="wrap marquee__controls">
       <button class="marquee__toggle" type="button" aria-pressed="false" hidden>Pause the moving names</button>
+      {logosOn && (
+        <a class="logo-credit" href="https://www.logo.dev" target="_blank" rel="noopener noreferrer">
+          Logos provided by Logo.dev<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      )}
     </div>
   </section>
 
@@ -293,7 +310,8 @@ const steps = [
       margin-top: 1.25rem;
     }
     .marquee__controls {
-      display: block;
+      display: flex;
+      flex-wrap: wrap;
       margin-top: 1.25rem;
     }
     .marquee__track {
@@ -324,6 +342,25 @@ const steps = [
     margin-inline: 0.45em;
     border-radius: 50%;
     background: var(--ember);
+  }
+  /* Buyer logos: greyscale, on a white tile so every mark reads the same on navy. */
+  .marquee__logo {
+    flex: 0 0 auto;
+    width: 0.9em;
+    height: 0.9em;
+    margin-right: 0.3em;
+    padding: 0.08em;
+    background: #fff;
+    border-radius: 0.12em;
+    object-fit: contain;
+  }
+  .marquee__controls {
+    gap: 0.5rem 2rem;
+    align-items: center;
+  }
+  .logo-credit {
+    font-size: 0.9rem;
+    color: var(--text-soft);
   }
   .marquee__toggle {
     padding: 0.5rem 0;
