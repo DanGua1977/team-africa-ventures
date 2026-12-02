@@ -23,3 +23,10 @@ In Railway, open `web`, go to Deployments and choose **Rollback** on the previou
 - The service is pinned to a commit, so pushes to `main` do not deploy. To release, tag `main`, then repoint the pin at the new commit (Dan says "deploy <tag>").
 - The release tags exist only in the local repo, because the session proxy refuses tag pushes. Create them on GitHub when convenient: `v2026.11.24-2` at 0d4994f, `v2026.11.25-1` at 2d5bed4 `v2026.11.25-2` at a847f6d `v2026.11.26-1` at 5c53bf2 `v2026.11.26-2` at 9383838 `v2026.11.26-3` at 352e368 `v2026.12.01-1` at c003523 `v2026.12.01-2` at 73d2398 `v2026.12.01-3` at b6ea384 `v2026.12.01-4` at 6d84f90 and `v2026.12.02-1` at 42a7326.
 - teamafricaventures.com still points at the old host. The domain switch is pending DNS.
+
+## Domain cutover (2 Dec 2026)
+
+teamafricaventures.com and www.teamafricaventures.com are live on the Railway service, checked at 14:04 SAST.
+- **DNS:** nameservers moved by Wayne from SA Domain (thishost) to Cloudflare (leland, raegan). All records are DNS only: root and www CNAMEs to Railway, Railway `_railway-verify` TXT records, five Google MX records, SPF `v=spf1 include:_spf.google.com ~all`, and the DKIM key copied from the old DNS and checked identical.
+- **Certificates:** Railway issued certificates for both hostnames. All pages return 200, `/healthz` returns `ok`, and unknown paths return 404.
+- **Not yet done:** proxying through Cloudflare (left off for the cutover) and a DMARC record.
