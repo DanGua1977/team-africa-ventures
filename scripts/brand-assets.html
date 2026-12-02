@@ -11,6 +11,11 @@
   .icon{background:#282557;display:flex;align-items:center;justify-content:center}
   #icon180{width:180px;height:180px} #icon180 svg{width:136px}
   #icon32{width:32px;height:32px} #icon32 svg{width:26px}
+  /* Email signature logo: drawn at 2x (440x112) and shown at 220x56. White, not transparent,
+     so it stays readable when a mail client is in dark mode. */
+  .email{width:440px;height:112px;background:#fff;display:flex;align-items:center;gap:22px;padding:0 4px;box-sizing:border-box;font-family:U,sans-serif;color:#282557}
+  .email svg{width:132px;flex:0 0 auto}
+  .email span{font-size:38px;font-weight:800;line-height:.98;letter-spacing:-.015em}
 </style></head><body>
 <!-- The flat mark: white lines, solid ember seed. Line weight goes up as the mark gets smaller. -->
 <div class="og" id="og">
@@ -19,6 +24,10 @@
     <span>Team Africa<br>Ventures</span>
   </div>
   <div class="t">We build AI-first<br>companies.</div>
+</div>
+<div class="email" id="email-logo">
+  <svg viewBox="-26 -26 610 424" fill="none"><g stroke="#282557" stroke-width="40" stroke-linejoin="round"><path d="M186 366 A180 180 0 1 1 366 186 L366 366 Z"/><path d="M195.03 129.72 A180 180 0 1 1 195.03 242.28"/></g><circle cx="186" cy="186" r="62" fill="#EA5B31"/></svg>
+  <span>Team Africa<br>Ventures</span>
 </div>
 <div class="icon" id="icon180"><svg viewBox="-26 -26 610 424" fill="none"><g stroke="#fff" stroke-width="44" stroke-linejoin="round"><path d="M186 366 A180 180 0 1 1 366 186 L366 366 Z"/><path d="M195.03 129.72 A180 180 0 1 1 195.03 242.28"/></g><circle cx="186" cy="186" r="64" fill="#EA5B31"/></svg></div>
 <div class="icon" id="icon32"><svg viewBox="-26 -26 610 424" fill="none"><g stroke="#fff" stroke-width="52" stroke-linejoin="round"><path d="M186 366 A180 180 0 1 1 366 186 L366 366 Z"/><path d="M195.03 129.72 A180 180 0 1 1 195.03 242.28"/></g><circle cx="186" cy="186" r="66" fill="#EA5B31"/></svg></div>

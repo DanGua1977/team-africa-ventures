@@ -1,4 +1,5 @@
-// Regenerates public/og.png, public/apple-touch-icon.png and public/favicon-32.png
+// Regenerates public/og.png, public/apple-touch-icon.png, public/favicon-32.png and
+// public/email/tav-logo-v2.png (the email signature logo)
 // from scripts/brand-assets.html. Run: node scripts/render-brand-assets.mjs
 // Needs a Playwright Chromium (npx playwright install chromium) or CHROME_PATH.
 // public/favicon.svg is hand-written; keep its mark in step with this file.
@@ -20,5 +21,7 @@ if (!(await page.evaluate(() => document.fonts.check('800 104px U')))) {
 await page.locator('#og').screenshot({ path: out('og.png') });
 await page.locator('#icon180').screenshot({ path: out('apple-touch-icon.png') });
 await page.locator('#icon32').screenshot({ path: out('favicon-32.png') });
+await page.locator('#email-logo').screenshot({ path: out('email/tav-logo-v2.png') });
+// public/email/tav-logo.png (the old mark) is left alone: signatures installed before Dec 2026 load it.
 await browser.close();
-console.log('Rendered og.png, apple-touch-icon.png and favicon-32.png');
+console.log('Rendered og.png, apple-touch-icon.png, favicon-32.png and email/tav-logo-v2.png');
