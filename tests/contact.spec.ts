@@ -139,3 +139,14 @@ test('the confirmation pages stay out of search results', async ({ page }) => {
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
   }
 });
+
+test('after sending, the confirmation replaces the form', async ({ page }) => {
+  await page.goto('/contact/');
+  await page.getByLabel('Your name').fill(`Grace ${uid()}`);
+  await page.getByLabel('Your email').fill('g@example.com');
+  await page.getByLabel('What should we know?').fill('Hello');
+  await page.getByRole('button', { name: 'Send message' }).click();
+  await expect(page.getByRole('heading', { name: 'Thanks. Your message is with us.' })).toBeVisible();
+  await expect(page.locator('#compose-form')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Send message' })).toBeHidden();
+});
