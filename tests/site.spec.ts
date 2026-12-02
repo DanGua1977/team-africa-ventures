@@ -36,12 +36,8 @@ test('operator path pre-selects the operator role', async ({ page }) => {
   await expect(page.getByRole('radio', { name: 'operator' })).toBeChecked();
 });
 
-test('email composer asks for a name before opening the mail app', async ({ page }) => {
-  await page.goto('/contact/');
-  await page.getByRole('button', { name: 'Open in my email app' }).click();
-  await expect(page.getByText('Add your name so we know who is writing.')).toBeVisible();
-  await expect(page.getByLabel('Your name')).toHaveAttribute('aria-invalid', 'true');
-});
+// The mail-app composer test was retired on 2 Dec 2026: Dan asked for the form to send messages
+// itself. Its replacement, with the name check, is in tests/contact.spec.ts.
 
 test('contact email links to the studio inbox', async ({ page }) => {
   await page.goto('/contact/');
