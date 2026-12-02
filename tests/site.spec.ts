@@ -201,12 +201,12 @@ test('Bulbshare is listed as an exit to SMG, and Latimer is gone', async ({ page
   await expect(page.locator('main')).not.toContainText('Latimer');
 });
 
-test('JinPay is listed as an exit to BVNK in 2022', async ({ page }) => {
+test('JinPay is listed as a licence sale to BVNK in 2022', async ({ page }) => {
   await page.goto('/portfolio/');
   const row = page.locator('.index__row', { hasText: 'JinPay' });
   await expect(row).toHaveCount(1);
   await expect(row).toHaveAttribute('data-exited', 'true');
-  await expect(row).toContainText('Acquired by BVNK, 2022');
+  await expect(row).toContainText('Licences sold to BVNK, 2022');
   await expect(row).toContainText('foreign exchange');
 });
 
@@ -236,9 +236,11 @@ test('home hero offers one action to start a build and one to see the companies'
 test('home record names the acquirers', async ({ page }) => {
   await page.goto('/');
   const record = page.getByRole('region', { name: 'The record so far' });
-  for (const name of ['Groupon', 'Naspers', 'Campaign Monitor', 'Massmart', 'SMG', 'BVNK']) {
+  for (const name of ['Groupon', 'Naspers', 'Campaign Monitor', 'Massmart', 'SMG']) {
     await expect(record).toContainText(name);
   }
+  // JinPay closed and its licences were sold to BVNK: BVNK did not buy one of our companies.
+  await expect(record.locator('.buyers__sentence')).not.toContainText('BVNK');
 });
 
 test('home lists the exits with their outcomes', async ({ page }) => {
@@ -246,7 +248,7 @@ test('home lists the exits with their outcomes', async ({ page }) => {
   const companies = page.getByRole('region', { name: 'Companies' });
   await expect(companies.getByRole('listitem').filter({ hasText: 'Twangoo' })).toContainText('Acquired by Groupon');
   await expect(companies.getByRole('listitem').filter({ hasText: 'Bulbshare' })).toContainText('Acquired by Service Management Group');
-  await expect(companies.getByRole('listitem').filter({ hasText: 'JinPay' })).toContainText('Acquired by BVNK, 2022');
+  await expect(companies.getByRole('listitem').filter({ hasText: 'JinPay' })).toContainText('Licences sold to BVNK, 2022');
   await expect(companies.getByRole('link', { name: 'All companies' })).toHaveAttribute('href', '/portfolio/');
 });
 
