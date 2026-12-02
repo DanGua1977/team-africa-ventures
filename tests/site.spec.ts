@@ -122,6 +122,18 @@ test('team page shows Daniel Guasco and Wayne Gosling under Founders, each title
   expect(llms).toContain('Wayne Gosling, Founder and Partner');
 });
 
+test('studio team lists William Chin as Asia Chief of Staff with a summary and his LinkedIn profile', async ({ page }) => {
+  await page.goto('/team/');
+  const crew = page.getByRole('region', { name: 'A small team, by design.' }).getByRole('listitem');
+  const card = crew.filter({ has: page.getByRole('heading', { name: 'William Chin' }) });
+  await expect(card).toHaveCount(1);
+  await expect(card.locator('.person__role')).toHaveText('Asia Chief of Staff');
+  await expect(card.locator('.person__bio')).not.toHaveText('');
+  const link = card.getByRole('link', { name: 'William Chin on LinkedIn (opens in a new tab)' });
+  await expect(link).toHaveAttribute('href', 'https://www.linkedin.com/in/willc111/');
+  await expect(link).toHaveAttribute('target', '_blank');
+});
+
 test('studio team lists Igor Miazek and Tala Flaifel with a summary and their LinkedIn profiles', async ({ page }) => {
   await page.goto('/team/');
   const crew = page.getByRole('region', { name: 'A small team, by design.' }).getByRole('listitem');

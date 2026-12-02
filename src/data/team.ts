@@ -63,6 +63,18 @@ export const team: Person[] = [
     ],
     linkedin: 'https://www.linkedin.com/in/tala-flaifel/',
   },
+  // William: added at Dan's request, 2 Dec 2026, with the title Dan gave and the LinkedIn URL he sent.
+  // Summary drawn from William's own LinkedIn profile (based in Taiwan; "focused on acquiring and
+  // building durable businesses"). His other firm is left unnamed, as in the partners' bios.
+  // ⚠ VERIFY — summary with William; add a photo.
+  {
+    name: 'William Chin',
+    role: 'Asia Chief of Staff',
+    bio: [
+      'William runs Team Africa Ventures\' work in Asia from Taiwan, and brings a background in acquiring and building durable businesses.',
+    ],
+    linkedin: 'https://www.linkedin.com/in/willc111/',
+  },
 ];
 
 // Wider team from the circa-2019 deck. Hidden until Dan confirms who is current.
