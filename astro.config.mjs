@@ -7,5 +7,5 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
-  integrations: [sitemap({ filter: (page) => !page.includes('/404') && !page.endsWith('.txt'), lastmod: new Date() })],
+  integrations: [sitemap({ filter: (page) => !/\/(404|contact\/sent|contact\/not-sent)\/?$/.test(page) && !page.endsWith('.txt'), lastmod: new Date() })],
 });
