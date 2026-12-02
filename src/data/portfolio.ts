@@ -165,14 +165,16 @@ export const portfolio: Company[] = [
   },
   {
     name: 'JinPay',
-    summary: 'Business foreign exchange and payments platform that helps companies move money across borders.',
+    summary:
+      'Business foreign exchange and payments platform. It closed, and its licences were sold to BVNK, since bought by Mastercard.',
     sector: 'Fintech',
     role: 'Partner',
-    outcome: 'Acquired by BVNK, 2022',
+    outcome: 'Licences sold to BVNK, 2022',
     exited: true,
-    source: 'Sale and buyer: Dan (sale 26 Nov 2026; buyer corrected from Coindirect to BVNK on 1 Dec 2026). Description: jinpay.co and PitchBook.',
+    source:
+      'Outcome: Dan, 2 Dec 2026 (JinPay closed; its licences were sold to BVNK at a premium; earlier entries said Coindirect, then an acquisition by BVNK). Mastercard completed its acquisition of BVNK on 3 Aug 2026 (Mastercard press release). Description: jinpay.co and PitchBook.',
     verify:
-      '⚠ VERIFY — PitchBook lists JinPay as "Out of Business"; no public record of a sale to BVNK was found (searched 1 Dec 2026). Confirm the year, the deal type (company, assets or team) and TAV\'s role.',
+      '⚠ VERIFY — the year of the licence sale (2022 is from Dan\'s first note) and TAV\'s role. No public record of the licence sale was found.',
   },
 ];
 
