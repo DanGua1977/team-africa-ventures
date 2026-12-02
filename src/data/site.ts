@@ -53,7 +53,9 @@ export const buyerLogos: Array<{ name: string; domain: string | null }> = [
   { name: 'Groupon', domain: 'groupon.com' },
   { name: 'Naspers', domain: 'naspers.com' },
   { name: 'Campaign Monitor', domain: 'campaignmonitor.com' },
-  { name: 'Massmart (Walmart)', domain: 'walmart.com' },
+  // Logo.dev returns no image for walmart.com; massmart.co.za returns the Walmart spark, which
+  // Massmart now uses (checked on the live site, 2 Dec 2026).
+  { name: 'Massmart (Walmart)', domain: 'massmart.co.za' },
   { name: 'SMG', domain: 'smg.com' },
 ];
 
