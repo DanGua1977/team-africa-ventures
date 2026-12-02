@@ -12,26 +12,44 @@ interface Props {
   description?: string;
   /** Show the closing call to action above the footer */
   footerCta?: boolean;
+  /** Keep the page out of search results (the 404 page) */
+  noindex?: boolean;
+  /** Extra schema.org nodes for this page, added to the site-wide graph */
+  schema?: Record<string, unknown>[];
 }
 
-const { title, description = site.description, footerCta = true } = Astro.props;
+const { title, description = site.description, footerCta = true, noindex = false, schema = [] } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | AI-first venture studio`;
 const base = Astro.site ?? site.url;
 const canonical = new URL(Astro.url.pathname, base).toString();
 const ogImage = new URL('/og.png', base).toString();
+const ogImageAlt = `${site.name}: we build AI-first companies.`;
+const orgId = `${site.url}/#org`;
+const websiteId = `${site.url}/#website`;
 
 // Structured data so search engines and AI assistants can describe TAV accurately.
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      url: site.url,
+      name: site.name,
+      alternateName: site.shortName,
+      description: site.description,
+      inLanguage: 'en-ZA',
+      publisher: { '@id': orgId },
+    },
+    {
       '@type': 'Organization',
-      '@id': `${site.url}/#org`,
+      '@id': orgId,
       name: site.name,
       alternateName: site.shortName,
       url: site.url,
       email: site.email,
-      logo: new URL('/favicon.svg', site.url).toString(),
+      logo: new URL('/apple-touch-icon.png', site.url).toString(),
+      image: new URL('/og.png', site.url).toString(),
       description: site.description,
       address: { '@type': 'PostalAddress', addressLocality: 'Cape Town', addressCountry: 'ZA' },
       areaServed: 'Worldwide',
@@ -39,6 +57,22 @@ const jsonLd = {
       founder: founders.map((p) => ({ '@type': 'Person', name: p.name, jobTitle: p.role })),
       slogan: 'We build AI-first companies that replace service incumbents.',
     },
+    ...(noindex
+      ? []
+      : [
+          {
+            '@type': 'WebPage',
+            '@id': `${canonical}#webpage`,
+            url: canonical,
+            name: fullTitle,
+            description,
+            inLanguage: 'en-ZA',
+            isPartOf: { '@id': websiteId },
+            about: { '@id': orgId },
+            primaryImageOfPage: ogImage,
+          },
+        ]),
+    ...schema,
     {
       '@type': 'ItemList',
       name: 'Team Africa Ventures portfolio',
@@ -59,16 +93,18 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for AI assistants" />
+    <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Full plain-text version of the site for AI assistants" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111030" />
     <meta name="color-scheme" content="light dark" />
 
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_ZA" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -76,7 +112,12 @@ const jsonLd = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <!-- Apply a saved theme before first paint to avoid a flash. -->
     <script is:inline>

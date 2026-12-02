@@ -8,7 +8,7 @@ export const site = {
   email: 'info@teamafricaventures.com', // source: live site footer
   city: 'Cape Town, South Africa', // source: live site
   description:
-    'Team Africa Ventures is an operator-led venture studio. We build AI-first companies with founders: small teams, software doing the work, built to replace manual service incumbents around the world.',
+    'Team Africa Ventures is an operator-led venture studio in Cape Town, building AI-first companies with founders to replace manual service businesses worldwide.',
 };
 
 export const nav = [

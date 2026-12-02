@@ -18,6 +18,9 @@
 - Daniel Guasco, Founder and Partner
 - Wayne Gosling, Founder and Partner
 
+## Full text
+- [Everything on the site as plain text](https://www.teamafricaventures.com/llms-full.txt)
+
 ## Pages
 - [How we build](https://www.teamafricaventures.com/approach/): model, commitments, process, criteria
 - [Portfolio](https://www.teamafricaventures.com/portfolio/): companies built and backed, with outcomes
