@@ -1,5 +1,5 @@
-// Minimal production server for the static build in ./dist.
-// No dependencies: Node's http, fs and zlib only. Listens on $PORT (Railway sets it).
+// Minimal production server for the static build in ./dist, plus the contact form endpoint.
+// No dependencies: Node's http, fs and zlib, and the built-in fetch. Listens on $PORT (Railway sets it).
 import { createServer } from 'node:http';
 import { createReadStream, statSync, existsSync } from 'node:fs';
 import { join, normalize, extname, sep } from 'node:path';
@@ -86,13 +86,173 @@ function send(req, res, status, filePath, extra = {}) {
   else stream.pipe(res);
 }
 
+// Contact form. POST /api/contact sends the message to the studio inbox through Resend's email API,
+// with the visitor as reply-to. Without RESEND_API_KEY it answers 503 and the page offers the
+// visitor's mail app instead. Personal data is never logged.
+const CONTACT = {
+  apiUrl: (process.env.EMAIL_API_URL || 'https://api.resend.com').replace(/\/$/, ''),
+  key: process.env.RESEND_API_KEY || '',
+  to: process.env.CONTACT_TO || 'info@teamafricaventures.com',
+  from: process.env.CONTACT_FROM || 'Team Africa Ventures website <website@teamafricaventures.com>',
+  limit: Number(process.env.CONTACT_RATE_LIMIT) || 5, // messages per connection per window
+  windowMs: 10 * 60 * 1000,
+  maxBytes: 25_000,
+};
+const ROLES = new Set(['Founder', 'Operator', 'Co-investor']);
+const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
+const recentSends = new Map(); // connection -> timestamps
+
+// Railway's proxy appends the visitor's address to X-Forwarded-For, so the last entry is the real one.
+function clientKey(req) {
+  const fwd = String(req.headers['x-forwarded-for'] || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return fwd.length ? fwd[fwd.length - 1] : req.socket.remoteAddress || 'unknown';
+}
+
+function overLimit(key) {
+  const now = Date.now();
+  const recent = (recentSends.get(key) || []).filter((t) => now - t < CONTACT.windowMs);
+  recent.push(now);
+  recentSends.set(key, recent);
+  if (recentSends.size > 5000) {
+    for (const [k, v] of recentSends) if (now - v[v.length - 1] > CONTACT.windowMs) recentSends.delete(k);
+  }
+  return recent.length > CONTACT.limit;
+}
+
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    let size = 0;
+    let tooLarge = false;
+    const chunks = [];
+    req.on('data', (c) => {
+      size += c.length;
+      if (size > CONTACT.maxBytes) tooLarge = true;
+      else chunks.push(c);
+      if (size > CONTACT.maxBytes * 40) req.destroy();
+    });
+    req.on('end', () => (tooLarge ? reject(Object.assign(new Error('too large'), { status: 413 })) : resolve(Buffer.concat(chunks).toString('utf8'))));
+    req.on('error', reject);
+  });
+}
+
+function contactFields(body) {
+  const p = new URLSearchParams(body);
+  const get = (k) => String(p.get(k) || '').trim();
+  return {
+    role: ROLES.has(get('role')) ? get('role') : 'Founder',
+    name: get('name').replace(/\s+/g, ' '),
+    email: get('email'),
+    industry: get('industry').replace(/\s+/g, ' '),
+    link: get('link'),
+    message: get('message'),
+    trap: get('website'),
+  };
+}
+
+function contactErrors(f) {
+  const errors = {};
+  if (!f.name || f.name.length > 120) errors.name = 'Add your name so we know who is writing.';
+  if (!EMAIL_RE.test(f.email) || f.email.length > 254) errors.email = 'Add an email address we can reply to.';
+  if (!f.message || f.message.length > 4000) errors.message = 'Tell us a little about what you want to build.';
+  if (f.industry.length > 200) errors.industry = 'Keep the industry to a short phrase.';
+  if (f.link && (!/^https?:\/\/\S+$/i.test(f.link) || f.link.length > 500)) errors.link = 'Use a full link that starts with https://';
+  return errors;
+}
+
+async function sendContactEmail(f) {
+  const lines = [
+    'New enquiry from the website contact form.',
+    '',
+    `Name: ${f.name}`,
+    `Email: ${f.email}`,
+    `I am a: ${f.role}`,
+  ];
+  if (f.industry) lines.push(`Industry to rebuild: ${f.industry}`);
+  if (f.link) lines.push(`Link: ${f.link}`);
+  lines.push('', 'Message:', f.message, '', 'Reply to this email to answer them directly.');
+  const res = await fetch(`${CONTACT.apiUrl}/emails`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${CONTACT.key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: CONTACT.from,
+      to: [CONTACT.to],
+      reply_to: f.email,
+      subject: `Website enquiry: ${f.role}, ${f.name}`,
+      text: lines.join('\n'),
+    }),
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (!res.ok) throw Object.assign(new Error('email api'), { status: res.status });
+}
+
+async function handleContact(req, res) {
+  const wantsJson = String(req.headers.accept || '').includes('application/json');
+  const reply = (status, body, page) => {
+    if (!wantsJson && page) {
+      res.writeHead(303, { ...SECURITY_HEADERS, Location: page, 'Cache-Control': 'no-store' });
+      return res.end();
+    }
+    res.writeHead(status, { ...SECURITY_HEADERS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify(body));
+  };
+  const sent = '/contact/sent/';
+  const notSent = '/contact/not-sent/';
+
+  const origin = req.headers.origin;
+  if (origin) {
+    let sameSite = false;
+    try {
+      sameSite = new URL(origin).host === req.headers.host;
+    } catch {}
+    if (!sameSite) return reply(403, { error: 'forbidden' });
+  }
+  if (overLimit(clientKey(req))) return reply(429, { error: 'too_many' }, notSent);
+
+  let body;
+  try {
+    body = await readBody(req);
+  } catch (err) {
+    return reply(err.status === 413 ? 413 : 400, { error: err.status === 413 ? 'too_large' : 'bad_request' }, notSent);
+  }
+  const f = contactFields(body);
+  if (f.trap) return reply(200, { ok: true }, sent); // a bot filled the hidden field: accept quietly
+  const errors = contactErrors(f);
+  if (Object.keys(errors).length) return reply(400, { errors }, notSent);
+  if (!CONTACT.key) return reply(503, { error: 'not_configured' }, notSent);
+
+  try {
+    await sendContactEmail(f);
+  } catch (err) {
+    console.error(`contact: send failed (${err.status || err.name})`);
+    return reply(502, { error: 'send_failed' }, notSent);
+  }
+  console.log('contact: message sent');
+  return reply(200, { ok: true }, sent);
+}
+
 const server = createServer((req, res) => {
+  const url = new URL(req.url || '/', 'http://localhost');
+  const path = url.pathname;
+
+  if (path === '/api/contact') {
+    if (req.method !== 'POST') {
+      res.writeHead(405, { Allow: 'POST' });
+      return res.end();
+    }
+    handleContact(req, res).catch(() => {
+      if (!res.headersSent) res.writeHead(500);
+      res.end();
+    });
+    return;
+  }
+
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.writeHead(405, { Allow: 'GET, HEAD' });
     return res.end();
   }
-  const url = new URL(req.url || '/', 'http://localhost');
-  const path = url.pathname;
 
   if (path === '/healthz') {
     res.writeHead(200, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' });

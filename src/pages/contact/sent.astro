@@ -1,0 +1,16 @@
+---
+// Where the contact form lands without JavaScript, once the message has gone to the inbox.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+---
+<Base title="Message sent" description="Your message has reached Team Africa Ventures. We reply by email." footerCta={false} noindex>
+  <PageHero label="Contact" title="Thanks. Your message is with us." intro="We will reply by email.">
+    <p class="back"><a class="link-arrow" href="/">Back to the home page</a></p>
+  </PageHero>
+</Base>
+
+<style>
+  .back {
+    margin-top: 2rem;
+  }
+</style>

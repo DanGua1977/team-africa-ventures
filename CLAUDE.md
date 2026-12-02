@@ -28,6 +28,8 @@ Open questions: `docs/OPEN_QUESTIONS.md`.
 - No figure, date or company claim goes on the site without a source in the data file.
 - The `/healthz` route returns 200 `ok`, because the deploy health check depends on it.
 - The pages have no horizontal scroll at 390 px (tested).
+- The contact form posts to `/api/contact` in `server.mjs`, which emails `info@` through Resend (`RESEND_API_KEY`).
+  Never log what visitors write. Tests use `tests/stubs/email-api.mjs`, never the real API.
 
 ## Gotchas
 - The mark is flat: lines take the text colour and the seed is always ember. No gradients.

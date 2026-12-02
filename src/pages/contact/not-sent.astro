@@ -1,0 +1,24 @@
+---
+// Where the contact form lands without JavaScript when the message could not be sent.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { site } from '../../data/site';
+---
+<Base title="Message not sent" description="Your message did not reach Team Africa Ventures. Email us directly instead." footerCta={false} noindex>
+  <PageHero label="Contact" title="Your message did not send." intro="Something went wrong between our form and the inbox, or a required field was empty.">
+    <p class="direct">
+      Email us at <a href={`mailto:${site.email}`}>{site.email}</a>, or <a href="/contact/#compose">go back to the form</a> and try again.
+    </p>
+  </PageHero>
+</Base>
+
+<style>
+  .direct {
+    margin-top: 2rem;
+    font-size: var(--step-1);
+    max-width: 40ch;
+  }
+  .direct a {
+    font-weight: 700;
+  }
+</style>

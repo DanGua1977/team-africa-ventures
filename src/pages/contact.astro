@@ -14,7 +14,7 @@ const roleLabel: Record<string, string> = { founders: 'Founder', operators: 'Ope
   <PageHero
     label="Contact"
     title="Start a build with us."
-    intro="Founders, operators and co-investors all start the same way: a short email. Pick who you are and we will tell you what to include."
+    intro="Founders, operators and co-investors all start the same way: a short message. Pick who you are and we will tell you what to include."
     parts={['seed', 'founder', 'partner']}
   />
 
@@ -38,10 +38,10 @@ const roleLabel: Record<string, string> = { founders: 'Founder', operators: 'Ope
     <div class="wrap split">
       <div>
         <p class="label">Write to us</p>
-        <h2 id="compose-h" class="h-section">Draft your email here.</h2>
+        <h2 id="compose-h" class="h-section">Send us a message.</h2>
         <p class="compose__note">
-          This opens your email app with everything filled in. Nothing is sent until you press send
-          there. Prefer to write it yourself? Use the address below.
+          It goes straight to our inbox, and we reply by email. Prefer to write it yourself? Use the
+          address below.
         </p>
         <div class="address">
           <a class="address__email" href={`mailto:${site.email}`}>{site.email.split('@')[0]}@<wbr />{site.email.split('@')[1]}</a>
@@ -50,43 +50,65 @@ const roleLabel: Record<string, string> = { founders: 'Founder', operators: 'Ope
         </div>
       </div>
 
-      <form class="compose" id="compose-form" novalidate>
-        <fieldset class="compose__roles">
-          <legend>I am a</legend>
-          {Object.values(roleLabel).map((r, i) => (
-            <label class="chip">
-              <input type="radio" name="role" value={r} checked={i === 0} />
-              <span>{r.toLowerCase()}</span>
-            </label>
-          ))}
-        </fieldset>
+      <div class="compose-wrap">
+        <form class="compose" id="compose-form" action="/api/contact" method="post" data-inbox={site.email}>
+          <fieldset class="compose__roles">
+            <legend>I am a</legend>
+            {Object.values(roleLabel).map((r, i) => (
+              <label class="chip">
+                <input type="radio" name="role" value={r} checked={i === 0} />
+                <span>{r.toLowerCase()}</span>
+              </label>
+            ))}
+          </fieldset>
 
-        <div class="field">
-          <label for="f-name">Your name</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" required />
-          <p class="field__error" id="f-name-err" hidden>Add your name so we know who is writing.</p>
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required />
+            <p class="field__error" id="f-name-err" hidden>Add your name so we know who is writing.</p>
+          </div>
+          <div class="field">
+            <label for="f-email">Your email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" maxlength="254" required />
+            <p class="field__error" id="f-email-err" hidden>Add an email address we can reply to.</p>
+          </div>
+          <div class="field">
+            <label for="f-industry">Which service industry would you rebuild?</label>
+            <input id="f-industry" name="industry" type="text" maxlength="200" placeholder="For example: insurance claims handling" />
+          </div>
+          <div class="field">
+            <label for="f-link">Link to a deck, site or profile <span class="field__opt">(optional)</span></label>
+            <input id="f-link" name="link" type="url" inputmode="url" maxlength="500" placeholder="https://" />
+            <p class="field__error" id="f-link-err" hidden>Use a full link that starts with https://</p>
+          </div>
+          <div class="field">
+            <label for="f-msg">What should we know?</label>
+            <textarea id="f-msg" name="message" rows="6" maxlength="4000" required aria-describedby="f-msg-hint"></textarea>
+            <p class="field__hint" id="f-msg-hint">{asks.founders}</p>
+            <p class="field__error" id="f-msg-err" hidden>Tell us a little about what you want to build.</p>
+          </div>
+          <!-- Left empty by people; bots that fill every field give themselves away. -->
+          <div class="trap" aria-hidden="true">
+            <label for="f-website">Leave this empty</label>
+            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="send-error" id="send-error" role="alert" hidden></div>
+          <button class="btn btn--solid" type="submit">Send message</button>
+          <p class="compose__privacy">We use these details only to reply to you.</p>
+        </form>
+
+        <div class="sent" id="sent" tabindex="-1" hidden>
+          <h3>Thanks. Your message is with us.</h3>
+          <p id="sent-line">We will reply by email.</p>
         </div>
-        <div class="field">
-          <label for="f-industry">Which service industry would you rebuild?</label>
-          <input id="f-industry" name="industry" type="text" placeholder="For example: insurance claims handling" />
-        </div>
-        <div class="field">
-          <label for="f-link">Link to a deck, site or profile <span class="field__opt">(optional)</span></label>
-          <input id="f-link" name="link" type="url" inputmode="url" placeholder="https://" />
-        </div>
-        <div class="field">
-          <label for="f-msg">What should we know?</label>
-          <textarea id="f-msg" name="message" rows="6" aria-describedby="f-msg-hint"></textarea>
-          <p class="field__hint" id="f-msg-hint">{asks.founders}</p>
-        </div>
-        <button class="btn btn--solid" type="submit">Open in my email app</button>
-      </form>
+      </div>
     </div>
   </section>
 </Base>
 
-<script define:vars={{ email: site.email, asks }}>
+<script define:vars={{ asks }}>
   const form = document.getElementById('compose-form');
+  const inbox = form.dataset.inbox;
   const hint = document.getElementById('f-msg-hint');
   const askFor = { Founder: asks.founders, Operator: asks.operators, 'Co-investor': asks.investors };
 
@@ -109,32 +131,112 @@ const roleLabel: Record<string, string> = { founders: 'Founder', operators: 'Ope
     a.addEventListener('click', () => setRole(a.dataset.role)),
   );
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const data = new FormData(form);
-    const name = String(data.get('name') || '').trim();
-    const err = document.getElementById('f-name-err');
-    const nameInput = document.getElementById('f-name');
-    if (!name) {
-      err.hidden = false;
-      nameInput.setAttribute('aria-invalid', 'true');
-      nameInput.setAttribute('aria-describedby', 'f-name-err');
-      nameInput.focus();
-      return;
+  // The form posts to /api/contact, which emails the studio inbox. With scripts on, it sends in
+  // place and keeps the visitor's text if anything goes wrong; without scripts the browser posts it
+  // and lands on /contact/sent/ or /contact/not-sent/.
+  form.noValidate = true;
+  const button = form.querySelector('button[type="submit"]');
+  const alertBox = document.getElementById('send-error');
+  const fields = {
+    name: { input: document.getElementById('f-name'), err: document.getElementById('f-name-err') },
+    email: { input: document.getElementById('f-email'), err: document.getElementById('f-email-err') },
+    link: { input: document.getElementById('f-link'), err: document.getElementById('f-link-err') },
+    message: { input: document.getElementById('f-msg'), err: document.getElementById('f-msg-err') },
+  };
+  const emailOk = (v) => /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/.test(v);
+
+  const showErrors = (errors) => {
+    let first = null;
+    for (const [key, f] of Object.entries(fields)) {
+      const message = errors[key];
+      f.err.hidden = !message;
+      if (message) {
+        f.err.textContent = message;
+        f.input.setAttribute('aria-invalid', 'true');
+        f.input.setAttribute('aria-describedby', f.err.id);
+        first = first || f.input;
+      } else {
+        f.input.removeAttribute('aria-invalid');
+        if (key === 'message') f.input.setAttribute('aria-describedby', 'f-msg-hint');
+        else f.input.removeAttribute('aria-describedby');
+      }
     }
-    err.hidden = true;
-    nameInput.removeAttribute('aria-invalid');
-    const role = data.get('role');
-    const industry = String(data.get('industry') || '').trim();
-    const link = String(data.get('link') || '').trim();
-    const msg = String(data.get('message') || '').trim();
-    const subject = `${role}: ${industry || 'building with TAV'}`;
-    const lines = [`Name: ${name}`, `I am a: ${role}`];
-    if (industry) lines.push(`Industry to rebuild: ${industry}`);
-    if (link) lines.push(`Link: ${link}`);
-    if (msg) lines.push('', msg);
-    const body = lines.join('\n');
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    if (first) first.focus();
+    return Boolean(first);
+  };
+
+  const mailtoHref = () => {
+    const data = new FormData(form);
+    const get = (k) => String(data.get(k) || '').trim();
+    const subject = `${get('role')}: ${get('industry') || 'building with TAV'}`;
+    const lines = [`Name: ${get('name')}`, `I am a: ${get('role')}`];
+    if (get('industry')) lines.push(`Industry to rebuild: ${get('industry')}`);
+    if (get('link')) lines.push(`Link: ${get('link')}`);
+    if (get('message')) lines.push('', get('message'));
+    return `mailto:${inbox}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+  };
+
+  const showFailure = (reason) => {
+    alertBox.hidden = false;
+    alertBox.textContent = '';
+    const p = document.createElement('p');
+    p.textContent = `Your message did not send. ${reason} Your text is still here.`;
+    const options = document.createElement('p');
+    const app = document.createElement('a');
+    app.href = mailtoHref();
+    app.textContent = 'Open in my email app';
+    const direct = document.createElement('a');
+    direct.href = `mailto:${inbox}`;
+    direct.textContent = inbox;
+    options.append(app, ' or write to ', direct, '.');
+    alertBox.append(p, options);
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    alertBox.hidden = true;
+    const data = new FormData(form);
+    const get = (k) => String(data.get(k) || '').trim();
+    const errors = {};
+    if (!get('name')) errors.name = fields.name.err.textContent;
+    if (!emailOk(get('email'))) errors.email = fields.email.err.textContent;
+    if (get('link') && !/^https?:\/\/\S+$/i.test(get('link'))) errors.link = fields.link.err.textContent;
+    if (!get('message')) errors.message = fields.message.err.textContent;
+    if (showErrors(errors)) return;
+
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new URLSearchParams(data),
+      });
+      if (res.ok) {
+        document.getElementById('sent-line').textContent = `We will reply to ${get('email')}.`;
+        form.hidden = true;
+        const sent = document.getElementById('sent');
+        sent.hidden = false;
+        sent.focus();
+        return;
+      }
+      if (res.status === 400) {
+        const body = await res.json().catch(() => ({}));
+        if (body.errors && showErrors(body.errors)) return;
+      }
+      showFailure(
+        res.status === 429
+          ? 'Several messages came from your connection in a short time.'
+          : res.status === 413
+            ? 'It is longer than our form takes.'
+            : 'Our form could not reach the inbox.',
+      );
+    } catch {
+      showFailure('Your connection dropped before it reached us.');
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Send message';
+    }
   });
 
   document.querySelectorAll('.copy').forEach((btn) => {
@@ -309,6 +411,44 @@ const roleLabel: Record<string, string> = { founders: 'Founder', operators: 'Ope
   }
   .compose .btn {
     justify-self: start;
+  }
+  .compose__privacy {
+    font-size: 0.9rem;
+    color: var(--text-soft);
+  }
+  .trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .send-error {
+    border-left: 4px solid var(--ember);
+    padding: 0.75rem 1rem;
+    background: light-dark(#fff3ee, #2f2640);
+  }
+  .send-error p + p {
+    margin-top: 0.5rem;
+  }
+  .send-error a {
+    font-weight: 700;
+  }
+  .compose[hidden] {
+    display: none;
+  }
+  .sent {
+    border-top: 4px solid var(--ember);
+    padding-top: 1.5rem;
+    scroll-margin-top: calc(var(--header-h) + 1.5rem);
+  }
+  .sent h3 {
+    font-size: var(--step-2);
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+  .sent:focus {
+    outline: none;
   }
   @media (max-width: 63.99rem) {
     .who {
