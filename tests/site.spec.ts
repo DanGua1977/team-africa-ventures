@@ -158,6 +158,23 @@ test('email signature logo is served as a PNG for mail clients', async ({ reques
   expect(res.headers()['content-type']).toBe('image/png');
 });
 
+test('the new signature logo (flat mark and wordmark) is served as a PNG', async ({ request }) => {
+  const res = await request.get('/email/tav-logo-v2.png');
+  expect(res.status()).toBe(200);
+  expect(res.headers()['content-type']).toBe('image/png');
+});
+
+test('signature template uses the new logo from the live domain and the brand colours', async () => {
+  const { readFileSync } = await import('node:fs');
+  const html = readFileSync(new URL('../docs/email-signature/template.html', import.meta.url), 'utf8');
+  const sig = html.slice(html.indexOf('id="sig-template"'));
+  expect(sig).toContain('src="https://www.teamafricaventures.com/email/tav-logo-v2.png"');
+  expect(sig).toContain('#282557');
+  expect(sig.toUpperCase()).toContain('#EA5B31');
+  expect(sig).not.toContain('up.railway.app');
+  expect(sig).not.toContain('#F19D69');
+});
+
 test('portfolio filter buttons use the sans display face', async ({ page }) => {
   await page.goto('/portfolio/');
   const family = await page.getByRole('button', { name: /Exits/ }).evaluate((el) => getComputedStyle(el).fontFamily);
