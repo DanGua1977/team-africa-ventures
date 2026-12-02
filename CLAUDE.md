@@ -33,6 +33,7 @@ Open questions: `docs/OPEN_QUESTIONS.md`.
 - The mark is flat: lines take the text colour and the seed is always ember. No gradients.
 - Set the mark's `strokeWidth` in viewBox units (the mark is 558 wide), heavier as it gets smaller.
   Don't use `vector-effect: non-scaling-stroke`.
-- `public/email/tav-logo.png` is loaded by the email signatures already installed. Replacing it changes
-  everyone's signature on the next deploy, so only change it together with new signatures.
+- Email signature logos: `public/email/tav-logo-v2.png` (flat mark, Dec 2026) is the current one, loaded
+  from https://www.teamafricaventures.com. `public/email/tav-logo.png` (old mark) stays for signatures
+  installed before Dec 2026; leave it alone. Both are rendered by `scripts/render-brand-assets.mjs`.
 - Railway's `railway.json` and `railway.toml` are deprecated as of 1 Dec 2026. Use the Dockerfile.
