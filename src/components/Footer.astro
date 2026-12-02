@@ -1,4 +1,7 @@
 ---
+// Logo.dev's free plan needs a visible credit wherever its logos are used commercially; the footer
+// is an allowed place. Shown only when the site is built with a Logo.dev key.
+const logosOn = Boolean(import.meta.env.PUBLIC_LOGO_DEV_KEY);
 // Optional closing call to action, then the dark footer.
 import { nav, site } from '../data/site';
 interface Props {
@@ -49,6 +52,13 @@ const year = new Date().getFullYear();
     </div>
     <div class="site-footer__bottom">
       <p>© {year} {site.name}</p>
+      {logosOn && (
+        <p>
+          <a class="site-footer__credit" href="https://www.logo.dev" target="_blank" rel="noopener noreferrer">
+            Logos provided by Logo.dev<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </p>
+      )}
     </div>
   </div>
 </footer>
@@ -122,11 +132,18 @@ const year = new Date().getFullYear();
     color: var(--ink);
   }
   .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
     margin-top: clamp(3rem, 6vw, 4rem);
     padding-top: 1.25rem;
     font-size: 0.9rem;
     color: var(--text-soft);
     border-top: 1px solid var(--line);
+  }
+  .site-footer__credit {
+    color: inherit;
   }
   @media (max-width: 53.99rem) {
     .site-footer__grid {

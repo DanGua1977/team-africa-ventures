@@ -42,18 +42,18 @@ export const stats: Stat[] = [
 // Source: the `outcome` of each exited company in src/data/portfolio.ts. Click2Sure's buyer is
 // not named there, so it is left out here too. BVNK bought JinPay's licences, not the company, so it is
 // not listed (Dan, 2 Dec 2026).
-export const acquirers = ['Groupon', 'Naspers', 'Campaign Monitor', 'Massmart', 'SMG'];
+export const acquirers = ['Groupon', 'Naspers', 'Campaign Monitor', 'Massmart (Walmart)', 'SMG'];
 
 // The larger buyers, shown as logos in the home page band (Dan, 2 Dec 2026). Logos are served by
 // Logo.dev from each company's own domain; they identify the buyers and imply no endorsement.
-// Massmart has no logo: massmart.co.za now returns Walmart's spark (Walmart owns Massmart), which
-// would credit the wrong company (checked live, 2 Dec 2026). Logo.dev's free plan needs a visible
-// credit link, which the band shows whenever logos are on.
+// Massmart is shown as part of Walmart, with Walmart's logo (Dan, 2 Dec 2026). Walmart took control of
+// Massmart with 51% in 2010 and bought the rest in 2022 (Mail & Guardian, 17 Nov 2022). Logo.dev's
+// free plan needs a visible credit link: it sits in the site footer whenever logos are on.
 export const buyerLogos: Array<{ name: string; domain: string | null }> = [
   { name: 'Groupon', domain: 'groupon.com' },
   { name: 'Naspers', domain: 'naspers.com' },
   { name: 'Campaign Monitor', domain: 'campaignmonitor.com' },
-  { name: 'Massmart', domain: null },
+  { name: 'Massmart (Walmart)', domain: 'walmart.com' },
   { name: 'SMG', domain: 'smg.com' },
 ];
 

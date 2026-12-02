@@ -80,11 +80,6 @@ const steps = [
     </div>
     <div class="wrap marquee__controls">
       <button class="marquee__toggle" type="button" aria-pressed="false" hidden>Pause the moving names</button>
-      {logosOn && (
-        <a class="logo-credit" href="https://www.logo.dev" target="_blank" rel="noopener noreferrer">
-          Logos provided by Logo.dev<span class="visually-hidden"> (opens in a new tab)</span>
-        </a>
-      )}
     </div>
   </section>
 
@@ -357,10 +352,6 @@ const steps = [
   .marquee__controls {
     gap: 0.5rem 2rem;
     align-items: center;
-  }
-  .logo-credit {
-    font-size: 0.9rem;
-    color: var(--text-soft);
   }
   .marquee__toggle {
     padding: 0.5rem 0;

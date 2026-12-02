@@ -97,10 +97,11 @@ export const portfolio: Company[] = [
     summary: 'Same-day, last-mile delivery across South African cities. We provided seed funding.',
     sector: 'Logistics',
     role: 'Seed funding',
-    outcome: 'Acquired by Massmart',
+    outcome: 'Acquired by Massmart (Walmart)',
     exited: true,
     url: 'https://www.wumdrop.com',
-    source: 'Seed funding confirmed by Dan, 24 Nov 2026; acquisition per TechCentral and CB Insights',
+    source:
+      'Seed funding confirmed by Dan, 24 Nov 2026; acquisition per TechCentral and CB Insights. Massmart has been Walmart-controlled since 2010 and wholly owned since 2022 (Mail & Guardian, 17 Nov 2022).',
   },
   {
     name: '8bit',
