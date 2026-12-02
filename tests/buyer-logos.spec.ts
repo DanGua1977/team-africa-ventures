@@ -22,3 +22,20 @@ test('Massmart (Walmart) takes its logo from massmart.co.za, because Logo.dev do
   const massmart = buyerLogos.find((b) => b.name === 'Massmart (Walmart)');
   expect(massmart?.domain).toBe('massmart.co.za');
 });
+
+test('a buyer logo stays invisible until it has loaded, so the band never shows an empty tile', async ({ page }) => {
+  await page.goto('/');
+  const item = page.locator('.marquee__item').first();
+  await item.evaluate((el) => {
+    const img = document.createElement('img');
+    img.className = 'marquee__logo';
+    img.alt = '';
+    img.id = 'probe-logo';
+    el.prepend(img);
+  });
+  const logo = page.locator('#probe-logo');
+  await expect(logo).toHaveCSS('opacity', '0');
+  await logo.evaluate((img: HTMLImageElement) => { img.src = '/apple-touch-icon.png'; });
+  await expect(logo).toHaveClass(/is-loaded/);
+  await expect(logo).toHaveCSS('opacity', '1');
+});
