@@ -11,19 +11,9 @@ export type Person = {
   linkedin?: string; // ⚠ VERIFY — add profile URLs
 };
 
-// Daniel and Wayne founded Team Africa Ventures together. Shown under "Founders", each titled
-// Partner (Dan, 1 Dec 2026).
+// Shown under "Founder", titled Partner (Dan, 1 Dec 2026). Daniel Guasco asked to be taken off the
+// team page on 3 Dec 2026; add him back here if that changes.
 export const founders: Person[] = [
-  {
-    name: 'Daniel Guasco',
-    role: 'Partner',
-    photo: '/images/team/daniel.jpg',
-    bio: [
-      'Daniel started his first business at 12. He co-founded Twangoo, sold it to Groupon 156 days after founding, and went on to co-run Groupon in South Africa and across Central and Eastern Europe.',
-      'He founded and exited Click2Sure, remains an investor and advisor at Hyperli, and runs an AI consultancy that builds AI operating layers for small and mid-sized businesses. He is a former chairman of Silicon Cape.',
-      'He holds an MBA from London Business School and completed the Singularity University executive programme.',
-    ],
-  },
   {
     name: 'Wayne Gosling',
     role: 'Partner',

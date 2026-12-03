@@ -24,7 +24,7 @@ const people = [...founders, ...team].map((p) => ({
 
   <section class="section" aria-labelledby="founders-h">
     <div class="wrap">
-      <h2 id="founders-h" class="label">Founders</h2>
+      <h2 id="founders-h" class="label">{founders.length === 1 ? 'Founder' : 'Founders'}</h2>
       <ul class="people">
         {founders.map((p) => (
           <li class="person">
