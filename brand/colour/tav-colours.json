@@ -1,0 +1,12 @@
+{
+  "navy":   { "hex": "#282557", "rgb": [40, 37, 87],    "use": "Primary: logo, headlines, buttons, brand bands" },
+  "ember":  { "hex": "#EA5B31", "rgb": [234, 91, 49],   "use": "Accent: the seed, short rules, main call to action. Night or large white text only." },
+  "night":  { "hex": "#17163A", "rgb": [23, 22, 58],    "use": "Text on ember, darkest backgrounds" },
+  "white":  { "hex": "#FFFFFF", "rgb": [255, 255, 255], "use": "Page background, text on navy" },
+  "mist":   { "hex": "#ECEDF5", "rgb": [236, 237, 245], "use": "Alternate sections and panels" },
+  "slate":  { "hex": "#3F3E5A", "rgb": [63, 62, 90],    "use": "Body text" },
+  "grey":   { "hex": "#5F5E7A", "rgb": [95, 94, 122],   "use": "Captions, labels, secondary text" },
+  "line":   { "hex": "#DCDCE5", "rgb": [220, 220, 229], "use": "Borders and dividers, never text" },
+  "websiteOnly": { "indigo": "#454E9C", "electric": "#5B67E0" },
+  "font": "Urbanist (Google Fonts, SIL Open Font License): 800 headlines, 700 labels and buttons, 450 body. Fallback Arial."
+}

@@ -1,0 +1,15 @@
+/* Team Africa Ventures colours (brand bible, Dec 2026) */
+:root {
+  --tav-navy: #282557;   /* primary: logo, headlines, buttons, brand bands */
+  --tav-ember: #ea5b31;  /* accent: the seed, short rules, main call to action */
+  --tav-night: #17163a;  /* text on ember, darkest backgrounds */
+  --tav-white: #ffffff;
+  --tav-mist: #ecedf5;   /* alternate sections, panels */
+  --tav-slate: #3f3e5a;  /* body text */
+  --tav-grey: #5f5e7a;   /* captions, labels */
+  --tav-line: #dcdce5;   /* borders, dividers */
+  /* Website only */
+  --tav-indigo: #454e9c; /* links */
+  --tav-electric: #5b67e0; /* keyboard focus */
+  --tav-font: 'Urbanist', Arial, Helvetica, sans-serif;
+}
