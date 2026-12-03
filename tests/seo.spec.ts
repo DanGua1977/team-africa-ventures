@@ -60,9 +60,10 @@ test('the team page lists each person in structured data, with their LinkedIn pr
   const nodes = await jsonLdTypes(page);
   const people = nodes.filter((n: { '@type': string }) => n['@type'] === 'Person');
   const names = people.map((p: { name: string }) => p.name);
-  for (const name of ['Daniel Guasco', 'Wayne Gosling', 'Igor Miazek', 'Tala Flaifel', 'William Chin']) {
+  for (const name of ['Wayne Gosling', 'Igor Miazek', 'Tala Flaifel', 'William Chin']) {
     expect(names).toContain(name);
   }
+  expect(names).not.toContain('Daniel Guasco'); // off the team page at his request, 3 Dec 2026
   const william = people.find((p: { name: string }) => p.name === 'William Chin');
   expect(william.sameAs).toContain('https://www.linkedin.com/in/willc111/');
   expect(william.worksFor['@id']).toBe('https://www.teamafricaventures.com/#org');
@@ -82,9 +83,10 @@ test('llms-full.txt gives AI tools the whole site in plain text, from the same d
   expect(res.status()).toBe(200);
   expect(res.headers()['content-type']).toContain('text/plain');
   const text = await res.text();
-  for (const name of ['Twangoo', 'WumDrop', 'Bulbshare', 'JinPay', 'Daniel Guasco', 'Wayne Gosling', 'William Chin', 'info@teamafricaventures.com']) {
+  for (const name of ['Twangoo', 'WumDrop', 'Bulbshare', 'JinPay', 'Wayne Gosling', 'William Chin', 'info@teamafricaventures.com']) {
     expect(text).toContain(name);
   }
+  expect(text).not.toContain('Daniel Guasco'); // off the team page at his request, 3 Dec 2026
   const index = await (await request.get('/llms.txt')).text();
   expect(index).toContain('https://www.teamafricaventures.com/llms-full.txt');
 });

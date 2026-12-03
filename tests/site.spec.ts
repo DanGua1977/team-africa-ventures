@@ -104,18 +104,19 @@ test('team bios describe outside businesses generically, without naming them', a
   await expect(page.locator('main')).not.toContainText('Automaiq');
 });
 
-test('team page shows Daniel Guasco and Wayne Gosling under Founders, each titled Partner', async ({ page, request }) => {
+// Daniel asked to be taken off the team page on 3 Dec 2026; this replaces the test that listed
+// both partners under Founders.
+test('team page shows Wayne Gosling under Founder, titled Partner, and no longer lists Daniel Guasco', async ({ page, request }) => {
   await page.goto('/team/');
-  await expect(page.getByRole('heading', { name: 'Founders', level: 2 })).toBeVisible();
-  const founders = page.getByRole('region', { name: 'Founders' }).getByRole('listitem');
-  await expect(founders).toHaveCount(2);
-  for (const name of ['Daniel Guasco', 'Wayne Gosling']) {
-    const card = founders.filter({ has: page.getByRole('heading', { name }) });
-    await expect(card.locator('.person__role')).toHaveText('Partner');
-  }
+  await expect(page.getByRole('heading', { name: 'Founder', exact: true, level: 2 })).toBeVisible();
+  const founders = page.getByRole('region', { name: 'Founder', exact: true }).getByRole('listitem');
+  await expect(founders).toHaveCount(1);
+  await expect(founders.filter({ has: page.getByRole('heading', { name: 'Wayne Gosling' }) }).locator('.person__role')).toHaveText('Partner');
+  await expect(page.locator('main')).not.toContainText('Daniel Guasco');
   const llms = await (await request.get('/llms.txt')).text();
-  expect(llms).toContain('Daniel Guasco, Founder and Partner');
+  expect(llms).not.toContain('Daniel Guasco');
   expect(llms).toContain('Wayne Gosling, Founder and Partner');
+  expect((await request.get('/images/team/daniel.jpg')).status()).toBe(404);
 });
 
 test('studio team lists William Chin as Asia Chief of Staff with a summary and his LinkedIn profile', async ({ page }) => {
