@@ -98,9 +98,9 @@ test('health check responds', async ({ request }) => {
   expect(await res.text()).toBe('ok');
 });
 
-test('team bios describe outside businesses generically, without naming them', async ({ page }) => {
+// The generic-description check was on Daniel's bio, which left the page at his request on 3 Dec 2026.
+test('team bios do not name outside businesses', async ({ page }) => {
   await page.goto('/team/');
-  await expect(page.getByText('an AI consultancy that builds AI operating layers')).toBeVisible();
   await expect(page.locator('main')).not.toContainText('Automaiq');
 });
 
