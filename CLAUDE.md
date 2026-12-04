@@ -38,4 +38,7 @@ Open questions: `docs/OPEN_QUESTIONS.md`.
 - Email signature logos: `public/email/tav-logo-v2.png` (flat mark, Dec 2026) is the current one, loaded
   from https://www.teamafricaventures.com. `public/email/tav-logo.png` (old mark) stays for signatures
   installed before Dec 2026; leave it alone. Both are rendered by `scripts/render-brand-assets.mjs`.
+- The Logo.dev key only works from its allowed domains, set in Logo.dev → API Keys → Manage. Keep
+  `*.teamafricaventures.com` there: the site runs on www, and a missing entry makes Logo.dev refuse
+  every logo, so the band hides them all (4 Dec 2026). Tests use a stand-in, so they won't catch it.
 - Railway's `railway.json` and `railway.toml` are deprecated as of 1 Dec 2026. Use the Dockerfile.
