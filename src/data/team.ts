@@ -11,6 +11,14 @@ export type Person = {
   linkedin?: string; // ⚠ VERIFY — add profile URLs
 };
 
+// Team page introduction. Carried over from the earlier site copy; no source was found for the two
+// figures when the site was audited on 5 Dec 2026.
+// ⚠ VERIFY — "more than 30 years" and "more than 30 start-ups": confirm both, or change the line.
+export const teamIntro = {
+  text: 'Between us we have more than 30 years in business and more than 30 start-ups behind us. We have sold our own companies, run large teams, and now build companies that need far smaller ones.',
+  source: 'Earlier site copy, carried over Nov 2026. Unconfirmed.',
+};
+
 // Shown under "Founder", titled Partner (Dan, 1 Dec 2026). Daniel Guasco asked to be taken off the
 // team page on 3 Dec 2026; add him back here if that changes.
 export const founders: Person[] = [
