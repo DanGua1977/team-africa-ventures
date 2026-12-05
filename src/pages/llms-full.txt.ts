@@ -1,7 +1,7 @@
 // The whole site as plain text for AI assistants, built from the same data files as the pages,
 // so it can never say something the site does not.
 import type { APIRoute } from 'astro';
-import { site, stats, acquirers, audiences } from '../data/site';
+import { site, stats, acquirers, audiences, profiles } from '../data/site';
 import { thesis, profile, focusAreas, commitments, stages, criteria } from '../data/approach';
 import { portfolio } from '../data/portfolio';
 import { founders, team } from '../data/team';
@@ -28,6 +28,7 @@ export const GET: APIRoute = () => {
 Website: ${site.url}
 Email: ${site.email}
 Location: ${site.city}
+${profiles.map((p) => `${p.name}: ${p.url}`).join('\n')}
 
 ## Thesis
 ${thesis.statement}
