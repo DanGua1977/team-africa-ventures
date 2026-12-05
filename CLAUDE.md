@@ -27,6 +27,9 @@ Open questions: `docs/OPEN_QUESTIONS.md`.
 ## Rules that are law here
 - No figure, date or company claim goes on the site without a source in the data file.
 - The `/healthz` route returns 200 `ok`, because the deploy health check depends on it.
+- Every response carries the security headers (use `head()` in `server.mjs`). Redirects are built from the
+  cleaned path, never from the raw request path, so a `Location` can't point at another site.
+- The bare domain and the Railway service address redirect to www; `/healthz` answers on any host.
 - The pages have no horizontal scroll at 390 px (tested).
 - The contact form posts to `/api/contact` in `server.mjs`, which emails `info@` through Resend (`RESEND_API_KEY`).
   Never log what visitors write. Tests use `tests/stubs/email-api.mjs`, never the real API.

@@ -31,6 +31,10 @@ const TYPES = {
 };
 const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.mjs', '.json', '.xml', '.txt', '.svg']);
 
+// The one public address. The bare domain and Railway's own service address move here permanently.
+const CANONICAL = 'https://www.teamafricaventures.com';
+const movesToCanonical = (host) => host === 'teamafricaventures.com' || host.endsWith('.up.railway.app');
+
 const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
@@ -40,6 +44,11 @@ const SECURITY_HEADERS = {
   'Content-Security-Policy':
     "default-src 'self'; img-src 'self' data: https://img.logo.dev; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:",
 };
+
+// Every response carries the security headers, redirects and errors included.
+function head(res, status, extra = {}) {
+  res.writeHead(status, { ...SECURITY_HEADERS, ...extra });
+}
 
 function fileFor(urlPath) {
   let p;
@@ -162,29 +171,45 @@ function contactErrors(f) {
   return errors;
 }
 
-async function sendContactEmail(f) {
-  const lines = [
-    'New enquiry from the website contact form.',
-    '',
-    `Name: ${f.name}`,
-    `Email: ${f.email}`,
-    `I am a: ${f.role}`,
-  ];
-  if (f.industry) lines.push(`Industry to rebuild: ${f.industry}`);
-  if (f.link) lines.push(`Link: ${f.link}`);
-  lines.push('', 'Message:', f.message, '', 'Reply to this email to answer them directly.');
-  const res = await fetch(`${CONTACT.apiUrl}/emails`, {
+function postEmail(message) {
+  return fetch(`${CONTACT.apiUrl}/emails`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${CONTACT.key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      from: CONTACT.from,
-      to: [CONTACT.to],
-      reply_to: f.email,
-      subject: `Website enquiry: ${f.role}, ${f.name}`,
-      text: lines.join('\n'),
-    }),
+    body: JSON.stringify(message),
     signal: AbortSignal.timeout(10_000),
   });
+}
+
+function contactText(f, replyTo) {
+  const lines = [];
+  if (!replyTo) {
+    lines.push(
+      'Note: the reply-to address was refused by the email service, so Reply will not reach the visitor. Write to the address below.',
+      '',
+    );
+  }
+  lines.push('New enquiry from the website contact form.', '', `Name: ${f.name}`, `Email: ${f.email}`, `I am a: ${f.role}`);
+  if (f.industry) lines.push(`Industry to rebuild: ${f.industry}`);
+  if (f.link) lines.push(`Link: ${f.link}`);
+  lines.push('', 'Message:', f.message);
+  if (replyTo) lines.push('', 'Reply to this email to answer them directly.');
+  return lines.join('\n');
+}
+
+async function sendContactEmail(f) {
+  const message = {
+    from: CONTACT.from,
+    to: [CONTACT.to],
+    subject: `Website enquiry: ${f.role}, ${f.name}`,
+  };
+  let res = await postEmail({ ...message, reply_to: f.email, text: contactText(f, true) });
+  // Resend refuses some addresses as a reply-to (422) that pass the check above (4 Dec 2026). The
+  // visitor's address is in the text either way, so send once more without it rather than lose it.
+  // Only a 422 is retried, and only once.
+  if (res.status === 422) {
+    res = await postEmail({ ...message, text: contactText(f, false) });
+    if (res.ok) console.log('contact: message sent without reply-to (422)');
+  }
   if (!res.ok) throw Object.assign(new Error('email api'), { status: res.status });
 }
 
@@ -192,10 +217,10 @@ async function handleContact(req, res) {
   const wantsJson = String(req.headers.accept || '').includes('application/json');
   const reply = (status, body, page) => {
     if (!wantsJson && page) {
-      res.writeHead(303, { ...SECURITY_HEADERS, Location: page, 'Cache-Control': 'no-store' });
+      head(res, 303, { Location: page, 'Cache-Control': 'no-store' });
       return res.end();
     }
-    res.writeHead(status, { ...SECURITY_HEADERS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+    head(res, status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
     res.end(JSON.stringify(body));
   };
   const sent = '/contact/sent/';
@@ -234,49 +259,69 @@ async function handleContact(req, res) {
 }
 
 const server = createServer((req, res) => {
-  const url = new URL(req.url || '/', 'http://localhost');
+  // A request line that can't be read as a URL (e.g. "GET http://a:99999/") gets 400. Unhandled, it
+  // threw and stopped the whole process (independent review, 5 Dec 2026).
+  let url;
+  try {
+    url = new URL(req.url || '/', 'http://localhost');
+  } catch {
+    head(res, 400);
+    return res.end();
+  }
   const path = url.pathname;
 
   if (path === '/api/contact') {
     if (req.method !== 'POST') {
-      res.writeHead(405, { Allow: 'POST' });
+      head(res, 405, { Allow: 'POST' });
       return res.end();
     }
     handleContact(req, res).catch(() => {
-      if (!res.headersSent) res.writeHead(500);
+      if (!res.headersSent) head(res, 500);
       res.end();
     });
     return;
   }
 
   if (req.method !== 'GET' && req.method !== 'HEAD') {
-    res.writeHead(405, { Allow: 'GET, HEAD' });
+    head(res, 405, { Allow: 'GET, HEAD' });
     return res.end();
   }
 
   if (path === '/healthz') {
-    res.writeHead(200, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' });
+    head(res, 200, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' });
     return res.end('ok');
   }
 
-  // One address for search engines: the bare domain moves permanently to www.
+  // One address for search engines: the bare domain and the Railway address move permanently to www.
   const host = (req.headers.host || '').toLowerCase().replace(/:\d+$/, '');
-  if (host === 'teamafricaventures.com') {
-    res.writeHead(301, { Location: `https://www.teamafricaventures.com${path}${url.search}` });
+  if (movesToCanonical(host)) {
+    // HTTPS for this name only: includeSubDomains here would bind every *.teamafricaventures.com
+    // host, including any that only work over plain HTTP.
+    head(res, 301, { Location: `${CANONICAL}${path}${url.search}`, 'Strict-Transport-Security': 'max-age=31536000' });
+    return res.end();
+  }
+
+  // Crawlers still ask for the conventional sitemap name; ours is the index Astro writes.
+  if (path === '/sitemap.xml') {
+    head(res, 301, { Location: '/sitemap-index.xml' });
     return res.end();
   }
 
   const full = fileFor(path);
   if (!full) {
-    res.writeHead(400);
+    head(res, 400);
     return res.end();
   }
 
   if (isFile(full)) return send(req, res, 200, full);
 
-  // /about -> /about/ when a directory index exists
+  // /about -> /about/ when a directory index exists. The Location is rebuilt from the cleaned path,
+  // so it is always a path on this site: a raw path such as //evil.com/..%2fabout would otherwise
+  // send visitors to another site (5 Dec 2026 audit).
   if (!path.endsWith('/') && isFile(join(full, 'index.html'))) {
-    res.writeHead(301, { Location: path + '/' + url.search });
+    const local = full.slice(ROOT.length).split(sep).join('/').replace(/\/+$/, '');
+    const location = `${encodeURI(local)}/${url.search}`;
+    head(res, 301, { Location: location.startsWith('//') ? '/' : location });
     return res.end();
   }
   if (path.endsWith('/') && isFile(join(full, 'index.html'))) {
@@ -285,7 +330,7 @@ const server = createServer((req, res) => {
 
   const notFound = join(ROOT, '404.html');
   if (existsSync(notFound)) return send(req, res, 404, notFound);
-  res.writeHead(404, { 'Content-Type': 'text/plain' });
+  head(res, 404, { 'Content-Type': 'text/plain' });
   res.end('Not found');
 });
 
