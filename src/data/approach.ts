@@ -17,7 +17,7 @@ export const thesis = {
     },
     {
       title: 'Replace the incumbent, globally',
-      body: 'We go after large service markets where the incumbent’s biggest cost is people, and sell beyond our home market from the start.',
+      body: 'We go after fragmented service markets where the biggest cost is people, and sell beyond our home market from the start.',
     },
   ],
 };
@@ -57,13 +57,15 @@ export const comparison = {
   ],
 };
 
-// ⚠ VERIFY — focus areas are Claude's reading of "incumbent services, manual people-oriented
-// businesses". Confirm or replace with the categories you actually want to build in.
+// ⚠ VERIFY — verticals proposed by Claude on 5 Dec 2026 and put in at Dan's request, replacing the
+// earlier horizontal categories. Each is a market a portfolio company worked in (source:
+// src/data/portfolio.ts): e-commerce and deals (Twangoo, Hyperli, Conversio), insurance (Click2Sure),
+// SME finance (Lula, JinPay), last-mile delivery (WumDrop). Dan to confirm or replace.
 export const focusAreas = [
-  { title: 'Back-office services', body: 'Bookkeeping, payroll, collections, claims handling.' },
-  { title: 'Customer operations', body: 'Support, bookings, sales development and account management.' },
-  { title: 'Compliance and admin', body: 'Onboarding, verification and document-heavy workflows.' },
-  { title: 'Commerce operations', body: 'Supplier onboarding, merchandising and fulfilment coordination.' },
+  { title: 'E-commerce and deals', body: 'Merchant onboarding, merchandising, campaign production and customer support.' },
+  { title: 'Insurance administration', body: 'Policy admin, claims handling and broker support.' },
+  { title: 'SME finance', body: 'Credit applications, collections, bookkeeping and payment operations.' },
+  { title: 'Last-mile delivery', body: 'Dispatch, routing, driver support and delivery exceptions.' },
 ];
 
 export const bestFor = [
@@ -76,7 +78,12 @@ export const commitments = [
   { title: 'Capital', body: 'Early capital from people who have raised money and sold companies themselves.' },
   { title: 'Co-builders', body: 'Partners and a studio team who ship the first version with you.' },
   { title: 'AI operating stack', body: 'The agents, workflows and playbooks we run on our own companies, from day one.' },
-  { title: 'Go-to-market', body: 'Introductions to first customers, co-investors, acquirers and hires across markets.' },
+  // Source for "since 2010" and the four channels: src/data/portfolio.ts — Twangoo (group buying, 2010),
+  // Glambox (subscription), 5 Ounces and Hyperli (marketplaces), Conversio (marketing automation).
+  {
+    title: 'Go-to-market',
+    body: 'We build the first sales channel with you. Since 2010 our companies have won customers through group buying, subscriptions, marketplaces and marketing automation. We pick the channel, run the first campaigns, and scale only once a customer pays back.',
+  },
 ];
 
 export const stages = [
@@ -86,8 +93,10 @@ export const stages = [
     questions: [
       'Which work does the incumbent pay people to do by hand?',
       'How much of it can software do today, and how much next year?',
+      'Is this market fragmented, with no dominant player?',
       'Do we have experience and a network in this market?',
       'Do we have access to the first customers?',
+      'Which channel reaches these buyers that incumbents ignore, and what does a customer cost through it?',
       'Why is now the right time to launch?',
     ],
   },
@@ -96,6 +105,7 @@ export const stages = [
     summary: 'We decide whether to build in the studio or partner, then ship version one together.',
     questions: [
       'Will building in the studio or partnering give the company the better chance?',
+      'Sit with buyers in the market before writing any code.',
       'Put a small, A-grade core team in place.',
       'Set the measures that matter: revenue per person, gross margin, time to serve a customer.',
       'Studio and founding team launch the business side by side.',
@@ -116,7 +126,10 @@ export const stages = [
 // Source: live site "Who we invest in", adapted for the AI-first thesis.
 export const criteria = [
   { title: 'Clarity of purpose', body: 'You can explain the business in 30 seconds.' },
-  { title: 'Large service markets', body: 'Big spend today, mostly on people doing repeatable work.' },
+  {
+    title: 'Fragmented service markets',
+    body: 'Many small incumbents, nobody dominant, most of the spend going on people doing repeatable work. Small enough that a big team would ignore it; repeated in every country we sell into.',
+  },
   { title: 'Focus', body: 'One workflow done far better than the incumbent before anything else.' },
   { title: 'Original thinking', body: 'Unconventional answers to problems others have accepted.' },
   { title: 'Exceptional teams', body: 'Founders who can build, sell and decide quickly.' },

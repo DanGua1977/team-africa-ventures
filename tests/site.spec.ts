@@ -419,3 +419,26 @@ test('without a Logo.dev key the buyers band shows names and no Logo.dev credit'
   await expect(page.locator('.marquee__item').first()).toHaveText('Groupon');
   await expect(page.getByRole('link', { name: /Logo\.dev/ })).toHaveCount(0);
 });
+
+test('approach looks for fragmented markets and names the verticals we build in', async ({ page }) => {
+  await page.goto('/approach/');
+  const criteria = page.locator('section', { has: page.getByRole('heading', { name: 'Seven things we look for.' }) });
+  await expect(criteria.getByRole('heading', { level: 3, name: 'Fragmented service markets' })).toBeVisible();
+  await expect(criteria.getByRole('heading', { level: 3 })).toHaveCount(7);
+  await expect(page.getByText('Large service markets')).toHaveCount(0);
+  await expect(page.locator('.stage-row').first()).toContainText('Is this market fragmented, with no dominant player?');
+  const focus = page.locator('.glance__row', { hasText: 'Focus areas' });
+  await expect(focus).toContainText('E-commerce and deals, Insurance administration, SME finance, Last-mile delivery');
+  await expect(focus).not.toContainText('Back-office services');
+});
+
+test('approach treats distribution as a gate, not an introduction', async ({ page }) => {
+  await page.goto('/approach/');
+  const stages = page.locator('.stage-row');
+  await expect(stages.nth(0)).toContainText('Which channel reaches these buyers that incumbents ignore, and what does a customer cost through it?');
+  await expect(stages.nth(1)).toContainText('Sit with buyers in the market before writing any code.');
+  const commit = page.locator('section', { has: page.getByRole('heading', { name: 'More than a cheque, from the first day.' }) });
+  await expect(commit).toContainText('We build the first sales channel with you.');
+  await expect(commit).toContainText('scale only once a customer pays back');
+  await expect(commit).not.toContainText('Introductions to first customers');
+});
