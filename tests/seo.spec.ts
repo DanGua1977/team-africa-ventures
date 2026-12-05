@@ -114,3 +114,18 @@ test('the bare domain redirects permanently to www, but the health check still a
   expect((await get('/healthz', 'teamafricaventures.com')).status).toBe(200);
   expect((await get('/team/', 'www.teamafricaventures.com')).status).toBe(200);
 });
+
+test('structured data and the AI text files name our LinkedIn page and Crunchbase profile', async ({ page, request }) => {
+  await page.goto('/');
+  const nodes = await jsonLdTypes(page);
+  const org = nodes.find((n: { '@type': string }) => n['@type'] === 'Organization');
+  expect(org.sameAs).toEqual([
+    'https://www.linkedin.com/company/team-africa-ventures/',
+    'https://www.crunchbase.com/organization/team-africa-ventures',
+  ]);
+  for (const file of ['/llms.txt', '/llms-full.txt']) {
+    const text = await (await request.get(file)).text();
+    expect(text).toContain('https://www.linkedin.com/company/team-africa-ventures/');
+    expect(text).toContain('https://www.crunchbase.com/organization/team-africa-ventures');
+  }
+});

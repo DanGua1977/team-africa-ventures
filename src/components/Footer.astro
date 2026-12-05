@@ -3,7 +3,7 @@
 // is an allowed place. Shown only when the site is built with a Logo.dev key.
 const logosOn = Boolean(import.meta.env.PUBLIC_LOGO_DEV_KEY);
 // Optional closing call to action, then the dark footer.
-import { nav, site } from '../data/site';
+import { nav, profiles, site } from '../data/site';
 interface Props {
   cta?: boolean;
 }
@@ -49,6 +49,18 @@ const year = new Date().getFullYear();
           <li>{site.city}</li>
         </ul>
       </div>
+      <nav aria-label="Team Africa Ventures elsewhere">
+        <h2 class="site-footer__h">Find us on</h2>
+        <ul>
+          {profiles.map((p) => (
+            <li>
+              <a href={p.url} target="_blank" rel="noopener noreferrer">
+                {p.name}<span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </div>
     <div class="site-footer__bottom">
       <p>© {year} {site.name}</p>
@@ -94,7 +106,7 @@ const year = new Date().getFullYear();
   }
   .site-footer__grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.7fr) minmax(0, 1.1fr) minmax(0, 0.7fr);
     gap: 2.5rem clamp(2rem, 5vw, 4rem);
   }
   .site-footer__brand {
@@ -144,6 +156,16 @@ const year = new Date().getFullYear();
   }
   .site-footer__credit {
     color: inherit;
+  }
+  /* Four columns need room: below 72rem the email address would wrap, so the about text takes its
+     own row and the three link lists share the next. */
+  @media (max-width: 71.99rem) {
+    .site-footer__grid {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) minmax(0, 0.8fr);
+    }
+    .site-footer__about {
+      grid-column: 1 / -1;
+    }
   }
   @media (max-width: 53.99rem) {
     .site-footer__grid {

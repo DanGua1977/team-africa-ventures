@@ -11,6 +11,23 @@ export const site = {
     'Team Africa Ventures is an operator-led venture studio in Cape Town, building AI-first companies with founders to replace manual service businesses worldwide.',
 };
 
+// TAV's profiles on other sites, shown in the footer and named in structured data (`sameAs`) so
+// search engines tie them to this site. Only profiles TAV controls and has brought up to date are
+// listed. Dealroom is left out until the profile is claimed: it still carries the old "early stage
+// investment fund" description (see docs/OPEN_QUESTIONS.md). TAV has no X or Facebook profile.
+export const profiles: Array<{ name: string; url: string; source: string }> = [
+  {
+    name: 'LinkedIn',
+    url: 'https://www.linkedin.com/company/team-africa-ventures/',
+    source: 'TAV company page; Dan is an admin. New logo, banner and About live since 2 Dec 2026.',
+  },
+  {
+    name: 'Crunchbase',
+    url: 'https://www.crunchbase.com/organization/team-africa-ventures',
+    source: 'TAV organisation profile; logo, description, website and email updated 5 Dec 2026.',
+  },
+];
+
 export const nav = [
   { href: '/approach/', label: 'How we build' },
   { href: '/portfolio/', label: 'Portfolio' },

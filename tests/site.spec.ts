@@ -442,3 +442,23 @@ test('approach treats distribution as a gate, not an introduction', async ({ pag
   await expect(commit).toContainText('scale only once a customer pays back');
   await expect(commit).not.toContainText('Introductions to first customers');
 });
+
+test('the footer links to our LinkedIn page and Crunchbase profile on every page', async ({ page }) => {
+  for (const path of ['/', '/approach/', '/portfolio/', '/team/', '/contact/']) {
+    await page.goto(path);
+    const profiles = page.getByRole('navigation', { name: 'Team Africa Ventures elsewhere' });
+    await expect(profiles.getByRole('heading', { name: 'Find us on' })).toBeVisible();
+    const linkedin = profiles.getByRole('link', { name: /^LinkedIn/ });
+    await expect(linkedin).toHaveAttribute('href', 'https://www.linkedin.com/company/team-africa-ventures/');
+    await expect(linkedin).toHaveAttribute('target', '_blank');
+    await expect(linkedin).toHaveAttribute('rel', 'noopener noreferrer');
+    await expect(linkedin).toContainText('(opens in a new tab)');
+    await expect(profiles.getByRole('link', { name: /^Crunchbase/ })).toHaveAttribute(
+      'href',
+      'https://www.crunchbase.com/organization/team-africa-ventures',
+    );
+    await expect(profiles.getByRole('link')).toHaveCount(2);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+  }
+});
