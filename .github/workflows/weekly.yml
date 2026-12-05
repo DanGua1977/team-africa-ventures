@@ -1,0 +1,37 @@
+name: weekly
+# Dependency audit, static analysis, a full-history secret scan and a passive ZAP baseline of the
+# live site. Scheduled workflows run from the default branch only. The site has no staging copy, so
+# ZAP scans production passively: it crawls with GET requests and never posts forms, so the contact
+# form is never submitted. Findings go to one GitHub issue, which the weekly build-gate sweep reads.
+on:
+  schedule:
+    - cron: '17 3 * * 1' # Mondays 05:17 SAST
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+      - name: Static analysis (Semgrep)
+        if: always()
+        run: pipx run semgrep scan --config p/default --error --metrics off
+      - name: Secrets (gitleaks, whole history)
+        if: always()
+        run: bash .github/scripts/gitleaks.sh
+      - name: ZAP baseline (passive) against the live site
+        if: always()
+        uses: zaproxy/action-baseline@de8ad967d3548d44ef623df22cf95c3b0baf8b25 # v0.15.0
+        with:
+          target: https://www.teamafricaventures.com
+          cmd_options: '-z "-config spider.postform=false"'
+          issue_title: 'Weekly ZAP baseline: www.teamafricaventures.com'
+          fail_action: false

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Scans staged changes for secrets before each commit. Turn it on once per clone:
+#   git config core.hooksPath .githooks
+# Without gitleaks installed it warns and lets the commit through; CI scans the whole history anyway.
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit: gitleaks is not installed, so staged files were not scanned for secrets (CI still scans)." >&2
+  exit 0
+fi
+exec gitleaks git --pre-commit --staged --redact --no-banner .
