@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./**/.env)",
+      "Read(./**/.env.local)",
+      "Read(./**/.env.*.local)",
+      "Read(./**/.env.production)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git push --force-with-lease *)",
+      "Bash(git reset --hard *)",
+      "Bash(git filter-branch *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh pr edit * --add-label *)",
+      "Bash(gh label *)",
+      "Bash(gh secret *)"
+    ],
+    "ask": [
+      "Edit(./tests/**)",
+      "Edit(./.claude/**)",
+      "Edit(./.github/workflows/**)",
+      "Edit(./.github/scripts/**)",
+      "Bash(git push origin main*)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/tests-must-pass.sh",
+            "timeout": 300
+          }
+        ]
+      }
+    ]
+  }
+}

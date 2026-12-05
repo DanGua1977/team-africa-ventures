@@ -9,16 +9,23 @@ Open questions: `docs/OPEN_QUESTIONS.md`.
 - Install: `npm ci`
 - Dev server: `npm run dev` → http://localhost:4321
 - Production build and serve: `npm run preview` → http://localhost:8080
+- Once per clone: `git config core.hooksPath .githooks` (scans staged files for secrets before each commit)
 
 ## Test it (the gate)
 - Build and type check: `npm run build`. It must report 0 errors.
 - End to end: `npm run test:e2e` (Playwright, 1280 and 390 px, against `dist/`)
 - Everything CI runs: `npm run test:all`
 - Tests never call external services.
+- CI also runs `npm audit`, Semgrep, gitleaks over the whole history, the test-tamper check and the
+  independent-review check. `weekly.yml` adds a passive ZAP baseline of the live site every Monday.
 
 ## How we work
 - One change, one branch, one PR. Never merge or deploy; Dan does.
-- Tests first for new behaviour. Never change an existing test to make it pass.
+- Tests first for new behaviour, committed as `test(...)` before any code commit. Never change an existing
+  test to make it pass; if one must change, Dan adds the label `tests-changed-approved`.
+- Changes to `server.mjs` or the `Dockerfile` get an independent review before the PR:
+  `.claude/skills/independent-review/SKILL.md`. CI fails the PR without its verdict.
+- PRs use `.github/pull_request_template.md`. GitHub Actions are pinned to commit SHAs.
 - Stage files by path. Never commit `.env*`.
 - Content lives in `src/data/*.ts`. Every figure keeps a `source`. Anything unconfirmed gets `⚠ VERIFY`
   and a line in `docs/OPEN_QUESTIONS.md`.
