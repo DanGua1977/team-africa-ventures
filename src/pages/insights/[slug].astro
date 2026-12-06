@@ -15,6 +15,9 @@ const { piece } = Astro.props as { piece: Insight };
 const { Content } = await render(piece);
 const { title, description, author, date, pillar, linkedin } = piece.data;
 const url = new URL(insightPath(piece), Astro.site ?? siteData.url).toString();
+const orgId = `${siteData.url}/#org`;
+// A piece bylined Team Africa Ventures is credited to the organisation; any other byline is a person.
+const byline = author === siteData.name ? { '@id': orgId } : { '@type': 'Person', name: author };
 
 const article = {
   '@type': 'Article',
@@ -22,8 +25,8 @@ const article = {
   headline: title,
   description,
   datePublished: isoDate(date),
-  author: { '@type': 'Person', name: author },
-  publisher: { '@id': `${siteData.url}/#org` },
+  author: byline,
+  publisher: { '@id': orgId },
   mainEntityOfPage: url,
   inLanguage: 'en-ZA',
   articleSection: pillar,

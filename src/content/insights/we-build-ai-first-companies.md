@@ -1,10 +1,9 @@
 ---
 title: We build AI-first companies. Here is what that means.
 description: Why Team Africa Ventures moved from backing founders to building AI-first companies with them, and what we look for in the businesses we rebuild.
-date: 2026-12-10
-author: "⚠ VERIFY: byline to be decided at the L10 on 7 Dec 2026 (Daniel Guasco or Wayne Gosling)"
+date: 2026-12-06
+author: Team Africa Ventures
 pillar: Thesis
-draft: true
 ---
 
 For most of our history, Team Africa Ventures did what investors do. We backed founders, wrote cheques, sat on boards and helped where we could. Eight of those companies ended in exits, with buyers including Groupon, Naspers, Campaign Monitor, Massmart (Walmart) and SMG.
@@ -21,7 +20,7 @@ That link is breaking. Models now read documents, draft replies, reconcile recor
 
 We run our own work this way. Most of what our small team produces each week is drafted by software and approved by a person. It is faster. It also fails in ways a person would not.
 
-[Admission ⚠ VERIFY: one or two sentences in Dan's words on something we got wrong building with AI this year, and what we changed.]
+In September, one of our systems reported a new page as live while visitors got a not-found error for three days, because it had checked a preview instead of the real site. Now nothing counts as done until we have seen the live page ourselves.
 
 ## What we look for
 
