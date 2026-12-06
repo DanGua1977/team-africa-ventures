@@ -5,10 +5,11 @@ import { site, stats, acquirers, audiences, profiles } from '../data/site';
 import { thesis, profile, focusAreas, commitments, stages, criteria } from '../data/approach';
 import { portfolio } from '../data/portfolio';
 import { founders, team } from '../data/team';
+import { insightPath, isoDate, longDate, publishedInsights } from '../data/insights';
 
 const lines = (items: string[]) => items.map((i) => `- ${i}`).join('\n');
 
-export const GET: APIRoute = () => {
+export const GET: APIRoute = async () => {
   const people = [...founders, ...team].map(
     (p) => `${p.name}, ${p.role}${p.linkedin ? ` (${p.linkedin})` : ''}: ${p.bio.join(' ')}`,
   );
@@ -20,6 +21,17 @@ export const GET: APIRoute = () => {
     if (c.outcome) parts.push(c.outcome);
     return `${parts.join('; ')}${c.summary ? `. ${c.summary}` : ''}`;
   });
+
+  // Published insights pieces in full, newest first. Nothing is added while none is published.
+  const pieces = await publishedInsights();
+  const insights = pieces.length
+    ? `\n## Insights\n\n${pieces
+        .map(
+          (p) =>
+            `### ${p.data.title}\nBy ${p.data.author}, ${longDate(p.data.date)} (${isoDate(p.data.date)}). ${site.url}${insightPath(p)}\n\n${(p.body ?? '').trim()}\n`,
+        )
+        .join('\n')}`
+    : '';
 
   const body = `# ${site.name}
 
@@ -62,6 +74,6 @@ ${lines(people)}
 
 ## Work with us
 ${lines(audiences.map((a) => `${a.who}: ${a.line} ${site.url}/contact/#${a.id}`))}
-`;
+${insights}`;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

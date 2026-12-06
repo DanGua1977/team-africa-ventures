@@ -13,6 +13,8 @@ Resolved on 24 Nov 2026: 8 exits, 1,000+ jobs, $50m+ raised, $250m+ value, Twang
 5. **Lake Como.** The Geography line says "built from Cape Town and Lake Como". Confirm Lake Como should be named as a TAV base.
 6. **Wayne.** Confirm he has seen and approves the studio positioning and his bio.
 
+7a. **First insights piece** (`src/content/insights/we-build-ai-first-companies.md`, a draft). Before it is published: the byline (Dan or Wayne, L10 on 7 Dec 2026) and the admission line, both marked `⚠ VERIFY` in the file. Wayne to approve the piece. Owner: Dan.
+
 ## Can wait
 
 7. **18 vs 16.** The site lists 16 companies and shows 6 of the 8 exits, with a note that only public companies are listed. Add the missing ones if they can be named.

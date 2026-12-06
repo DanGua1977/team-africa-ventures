@@ -43,5 +43,14 @@ export default defineConfig({
       url: 'http://127.0.0.1:4324/healthz',
       reuseExistingServer: !process.env.CI,
     },
+    // A second build of the site from tests/fixtures/insights, served on 4325, so published insights
+    // are tested before any real piece is live (tests/insights.spec.ts).
+    {
+      command:
+        'INSIGHTS_DIR=tests/fixtures/insights npx astro build --outDir dist-fixtures && SITE_DIR=dist-fixtures PORT=4325 node tests/stubs/static-site.mjs',
+      url: 'http://127.0.0.1:4325/healthz',
+      reuseExistingServer: !process.env.CI,
+      timeout: 180_000,
+    },
   ],
 });

@@ -10,3 +10,7 @@ playwright-report
 .env.*
 !.env.example
 *.md
+# Insights pieces are markdown and must reach the build (docs/INSIGHTS.md). `*.md` above only matches
+# files at the root, so this is a safeguard, not a fix.
+!src/content/insights/*.md
+dist-fixtures
