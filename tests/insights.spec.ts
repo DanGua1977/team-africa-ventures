@@ -171,3 +171,20 @@ test('no published piece goes out with an unconfirmed marker or an unfilled plac
     expect(piece.text, `${piece.slug} still has a placeholder in square brackets`).not.toMatch(/\[(Admission|TBC|TODO)[^\]]*\]/i);
   }
 });
+
+// Article 1 went out on 6 Dec 2026 under the company's name (Dan, 6 Dec: he stays off the site).
+test('article 1 is published under Team Africa Ventures and credits the organisation, not a person', async ({ page }) => {
+  const res = await page.goto('/insights/we-build-ai-first-companies/');
+  expect(res?.status()).toBe(200);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('We build AI-first companies. Here is what that means.');
+  await expect(page.locator('main')).toContainText('By Team Africa Ventures');
+  await expect(page.locator('main')).not.toContainText('VERIFY');
+  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const nodes = blocks.flatMap((b) => JSON.parse(b)['@graph'] ?? [JSON.parse(b)]);
+  const article = nodes.find((n: { '@type': string }) => n['@type'] === 'Article');
+  expect(article.author).toEqual({ '@id': `${SITE}/#org` });
+  await page.goto('/insights/');
+  await expect(page.getByRole('list', { name: 'Published pieces' }).getByRole('listitem').first()).toContainText(
+    'We build AI-first companies.',
+  );
+});
