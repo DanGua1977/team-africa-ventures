@@ -29,6 +29,8 @@ Open questions: `docs/OPEN_QUESTIONS.md`.
 - Stage files by path. Never commit `.env*`.
 - Content lives in `src/data/*.ts`. Every figure keeps a `source`. Anything unconfirmed gets `⚠ VERIFY`
   and a line in `docs/OPEN_QUESTIONS.md`.
+- Insights pieces are markdown in `src/content/insights/`, public only without `draft: true`:
+  `docs/INSIGHTS.md`. The tests also build `tests/fixtures/insights` into `dist-fixtures` on port 4325.
 - Production runs only from tagged `main` on Railway. Don't touch it outside a deploy Dan has approved.
 
 ## Rules that are law here

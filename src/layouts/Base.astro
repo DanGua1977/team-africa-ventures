@@ -16,9 +16,11 @@ interface Props {
   noindex?: boolean;
   /** Extra schema.org nodes for this page, added to the site-wide graph */
   schema?: Record<string, unknown>[];
+  /** Open Graph type: 'article' for insights pieces */
+  ogType?: 'website' | 'article';
 }
 
-const { title, description = site.description, footerCta = true, noindex = false, schema = [] } = Astro.props;
+const { title, description = site.description, footerCta = true, noindex = false, schema = [], ogType = 'website' } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | AI-first venture studio`;
 const base = Astro.site ?? site.url;
 const canonical = new URL(Astro.url.pathname, base).toString();
@@ -104,7 +106,7 @@ const jsonLd = {
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111030" />
     <meta name="color-scheme" content="light dark" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="en_ZA" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
