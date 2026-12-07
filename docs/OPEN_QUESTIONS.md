@@ -10,7 +10,7 @@ Resolved on 24 Nov 2026: 8 exits, 1,000+ jobs, $50m+ raised, $250m+ value, Twang
 2. **Aretha.** Confirm her surname, title and one-line bio (`src/data/team.ts`). The role "Finance and operations" is my reading of her work on payments, payroll and admin.
 3. **Focus areas** (`src/data/approach.ts`). Changed on 5 Dec 2026 from four horizontal categories to four verticals drawn from the portfolio: e-commerce and deals, insurance administration, SME finance, last-mile delivery. Claude proposed them; Dan asked for the swap but has not confirmed the list. Confirm them or name your own.
 4. **Cheque size.** The "What we commit" line has no number. Add a range if you want one shown, like the Conviction and Mighty Capital profiles.
-5. **Lake Como.** The Geography line says "built from Cape Town and Lake Como". Confirm Lake Como should be named as a TAV base.
+5. **Lake Como.** Resolved 7 Dec 2026 — Dan confirmed Como, Italy as a TAV base ("Add Como, Italy as another location for TAV"). Como, Italy now also appears in the footer, structured data and llms-full.txt alongside Cape Town.
 6. **Wayne.** Confirm he has seen and approves the studio positioning and his bio.
 
 7a. **First insights piece.** Published 6 Dec 2026 under the byline Team Africa Ventures (Dan: he stays off the site). The admission line is Dan's choice, drawn from his September content log (a page reported live that returned not-found from 10 to 13 Sep). Wayne had not reviewed it before publication; his feedback goes into the next piece. Owner: Dan.

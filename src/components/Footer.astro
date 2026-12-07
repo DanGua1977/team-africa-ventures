@@ -35,7 +35,7 @@ const year = new Date().getFullYear();
         <p class="site-footer__brand">Team Africa Ventures</p>
         <p class="site-footer__line">
           An operator-led venture studio. We build AI-first companies with founders, with small teams
-          and a global market, from {site.city.split(',')[0]}.
+          and a global market, from {site.locations.map((l) => l.city.split(',')[0]).join(' and ')}.
         </p>
       </div>
       <nav aria-label="Footer" class="site-footer__nav">
@@ -49,7 +49,7 @@ const year = new Date().getFullYear();
         <h2 class="site-footer__h">Write to us</h2>
         <ul>
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-          <li>{site.city}</li>
+          {site.locations.map((l) => <li>{l.city}</li>)}
         </ul>
       </div>
       <nav aria-label="Team Africa Ventures elsewhere">

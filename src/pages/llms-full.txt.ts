@@ -39,7 +39,7 @@ export const GET: APIRoute = async () => {
 
 Website: ${site.url}
 Email: ${site.email}
-Location: ${site.city}
+Location: ${site.locations.map((l) => l.city).join(' · ')}
 ${profiles.map((p) => `${p.name}: ${p.url}`).join('\n')}
 
 ## Thesis
