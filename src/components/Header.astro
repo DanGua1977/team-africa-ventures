@@ -1,12 +1,9 @@
 ---
 import Logo from './Logo.astro';
-import { nav } from '../data/site';
-import { publishedInsights } from '../data/insights';
+import { menu } from '../data/insights';
 const path = Astro.url.pathname;
-// Insights joins the menu, before Contact, only once a piece is published.
-const items = (await publishedInsights()).length
-  ? [...nav.slice(0, -1), { href: '/insights/', label: 'Insights' }, ...nav.slice(-1)]
-  : nav;
+// Insights joins the menu, before Contact, only once a piece is published (menu() in data/insights).
+const items = await menu();
 const isCurrent = (href: string) => path === href || path === href.replace(/\/$/, '');
 ---
 <header class="site-header" data-scrolled="false">
