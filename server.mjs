@@ -1,10 +1,11 @@
 // Minimal production server for the static build in ./dist, plus the contact form endpoint.
 // No dependencies: Node's http, fs and zlib, and the built-in fetch. Listens on $PORT (Railway sets it).
 import { createServer } from 'node:http';
-import { createReadStream, statSync, existsSync } from 'node:fs';
+import { createReadStream, readFileSync, statSync, existsSync } from 'node:fs';
 import { join, normalize, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createGzip } from 'node:zlib';
+import { createHash } from 'node:crypto';
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), 'dist');
 const PORT = Number(process.env.PORT) || 8080;
@@ -35,15 +36,58 @@ const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.mjs', '.json', '.xml', '
 const CANONICAL = 'https://www.teamafricaventures.com';
 const movesToCanonical = (host) => host === 'teamafricaventures.com' || host.endsWith('.up.railway.app');
 
+// The security policy. Scripts and styles load from this site only. A page's own inline <script> and
+// <style> blocks are allowed one by one, by hash (see policyFor); nothing is allowed wholesale, so
+// style="" attributes, on*="" handlers and anything injected into a page are refused (ZAP, 7 Dec 2026).
+const policy = (scripts = '', styles = '') =>
+  `default-src 'self'; img-src 'self' data: https://img.logo.dev; style-src 'self'${styles}; script-src 'self'${scripts}; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:`;
+
 const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), interest-cohort=()',
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
-  'Content-Security-Policy':
-    "default-src 'self'; img-src 'self' data: https://img.logo.dev; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:",
+  'Content-Security-Policy': policy(),
+  // Keep the site apart from other origins. Other sites can't hold a handle on our windows or load
+  // our pages and files into theirs. Embedder policy is credentialless, not require-corp: the buyer
+  // logos come from img.logo.dev, which require-corp would refuse unless Logo.dev opted in.
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'Cross-Origin-Embedder-Policy': 'credentialless',
+  'Cross-Origin-Resource-Policy': 'same-origin',
 };
+
+// Images are the exception: the email signature logo, the share card and the icons are shown by mail
+// apps and other sites, which same-origin would stop.
+const SHOWN_ELSEWHERE = new Set(['.png', '.jpg', '.jpeg', '.webp', '.avif', '.svg', '.ico']);
+
+// Inline blocks in a built page. A script with a src is not inline.
+const INLINE_SCRIPT = /<script\b(?![^>]*\ssrc\s*=)[^>]*>([\s\S]*?)<\/script\s*>/gi;
+const INLINE_STYLE = /<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi;
+const pagePolicies = new Map(); // built page -> { stamp, value }
+
+const hashesOf = (html, pattern) =>
+  [...new Set([...html.matchAll(pattern)].map((m) => m[1]))]
+    .map((text) => ` 'sha256-${createHash('sha256').update(text, 'utf8').digest('base64')}'`)
+    .join('');
+
+// The policy for one built page: the base policy plus a hash for each inline block in that page and
+// no other. Worked out from the file itself and kept until the file changes, so a rebuild needs no
+// restart and no list to keep in step by hand.
+function policyFor(filePath, stat) {
+  const stamp = `${stat.mtimeMs}:${stat.size}`;
+  const known = pagePolicies.get(filePath);
+  if (known && known.stamp === stamp) return known.value;
+  let html;
+  try {
+    html = readFileSync(filePath, 'utf8');
+  } catch {
+    return policy(); // unreadable: the strict policy, never a looser one
+  }
+  const value = policy(hashesOf(html, INLINE_SCRIPT), hashesOf(html, INLINE_STYLE));
+  pagePolicies.set(filePath, { stamp, value });
+  return value;
+}
 
 // Every response carries the security headers, redirects and errors included.
 function head(res, status, extra = {}) {
@@ -73,8 +117,18 @@ function isFile(p) {
 
 function send(req, res, status, filePath, extra = {}) {
   const ext = extname(filePath).toLowerCase();
+  let stat;
+  try {
+    stat = statSync(filePath);
+  } catch {
+    // The file went away between the check and now: answer, don't let the request stop the process.
+    head(res, 404, { 'Content-Type': 'text/plain' });
+    return res.end('Not found');
+  }
   const headers = {
     ...SECURITY_HEADERS,
+    ...(ext === '.html' ? { 'Content-Security-Policy': policyFor(filePath, stat) } : {}),
+    ...(SHOWN_ELSEWHERE.has(ext) ? { 'Cross-Origin-Resource-Policy': 'cross-origin' } : {}),
     'Content-Type': TYPES[ext] || 'application/octet-stream',
     'Cache-Control': req.url.startsWith('/_astro/')
       ? 'public, max-age=31536000, immutable'
@@ -86,7 +140,7 @@ function send(req, res, status, filePath, extra = {}) {
   };
   const gzip = COMPRESSIBLE.has(ext) && /\bgzip\b/.test(req.headers['accept-encoding'] || '');
   if (gzip) headers['Content-Encoding'] = 'gzip';
-  else headers['Content-Length'] = statSync(filePath).size;
+  else headers['Content-Length'] = stat.size;
   res.writeHead(status, headers);
   if (req.method === 'HEAD') return res.end();
   const stream = createReadStream(filePath);
@@ -297,7 +351,10 @@ const server = createServer((req, res) => {
   if (movesToCanonical(host)) {
     // HTTPS for this name only: includeSubDomains here would bind every *.teamafricaventures.com
     // host, including any that only work over plain HTTP.
-    head(res, 301, { Location: `${CANONICAL}${path}${url.search}`, 'Strict-Transport-Security': 'max-age=31536000' });
+    // An image asked for on the old address is followed from mail apps and other sites too, and the
+    // browser checks the resource policy on the redirect as well as on the image.
+    const shown = SHOWN_ELSEWHERE.has(extname(path).toLowerCase()) ? { 'Cross-Origin-Resource-Policy': 'cross-origin' } : {};
+    head(res, 301, { Location: `${CANONICAL}${path}${url.search}`, 'Strict-Transport-Security': 'max-age=31536000', ...shown });
     return res.end();
   }
 

@@ -18,6 +18,7 @@ Open questions: `docs/OPEN_QUESTIONS.md`.
 - Tests never call external services.
 - CI also runs `npm audit`, Semgrep, gitleaks over the whole history, the test-tamper check and the
   independent-review check. `weekly.yml` adds a passive ZAP baseline of the live site every Monday.
+  Alerts accepted as by design are listed with reasons in `.zap/rules.tsv`; fix an alert before listing it.
 
 ## How we work
 - One change, one branch, one PR. Never merge or deploy; Dan does.
@@ -38,6 +39,13 @@ Open questions: `docs/OPEN_QUESTIONS.md`.
 - The `/healthz` route returns 200 `ok`, because the deploy health check depends on it.
 - Every response carries the security headers (use `head()` in `server.mjs`). Redirects are built from the
   cleaned path, never from the raw request path, so a `Location` can't point at another site.
+- The security policy allows no inline code wholesale. `server.mjs` allows each page's own `<script>` and
+  `<style>` blocks by hash, worked out from the built page. A `style=""` attribute or an `on*=""` handler is
+  refused by the browser without an error on the page, so use a class or `addEventListener` (this covers
+  HTML inside insights markdown too). `tests/scan-baseline.spec.ts` fails if a page has anything refused as it loads.
+- Images are served `Cross-Origin-Resource-Policy: cross-origin` (email signature logo, share card, icons),
+  and so is the redirect to www for an image; everything else is `same-origin`. Images carry no inline
+  styles: an SVG gets the strict policy, which would refuse them.
 - The bare domain and the Railway service address redirect to www; `/healthz` answers on any host.
 - The pages have no horizontal scroll at 390 px (tested).
 - The contact form posts to `/api/contact` in `server.mjs`, which emails `info@` through Resend (`RESEND_API_KEY`).
