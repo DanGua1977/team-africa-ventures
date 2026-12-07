@@ -3,11 +3,14 @@
 // is an allowed place. Shown only when the site is built with a Logo.dev key.
 const logosOn = Boolean(import.meta.env.PUBLIC_LOGO_DEV_KEY);
 // Optional closing call to action, then the dark footer.
-import { nav, profiles, site } from '../data/site';
+import { profiles, site } from '../data/site';
+import { menu } from '../data/insights';
 interface Props {
   cta?: boolean;
 }
 const { cta = true } = Astro.props;
+// The same pages as the header menu, Insights included once a piece is published.
+const pages = await menu();
 const year = new Date().getFullYear();
 ---
 {cta && (
@@ -39,7 +42,7 @@ const year = new Date().getFullYear();
         <h2 class="site-footer__h">Pages</h2>
         <ul>
           <li><a href="/">Home</a></li>
-          {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+          {pages.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
         </ul>
       </nav>
       <div>
