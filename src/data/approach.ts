@@ -38,7 +38,7 @@ export const profile = [
   {
     term: 'Geography',
     detail: 'Global markets, built from Cape Town and Lake Como.',
-    verify: '⚠ VERIFY — confirm Lake Como should be named as a TAV base.',
+    // source: Dan, 7 Dec 2026 — confirmed Como, Italy as a TAV base ("Add Como, Italy as another location for TAV")
   },
   {
     term: 'Track record',

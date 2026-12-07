@@ -6,7 +6,10 @@ export const site = {
   shortName: 'TAV',
   url: 'https://www.teamafricaventures.com',
   email: 'info@teamafricaventures.com', // source: live site footer
-  city: 'Cape Town, South Africa', // source: live site
+  locations: [
+    { city: 'Cape Town, South Africa', countryCode: 'ZA' }, // source: live site
+    { city: 'Como, Italy', countryCode: 'IT' }, // source: Dan, 7 Dec 2026 — "Add Como, Italy as another location for TAV"
+  ],
   description:
     'Team Africa Ventures is an operator-led venture studio in Cape Town, building AI-first companies with founders to replace manual service businesses worldwide.',
 };
