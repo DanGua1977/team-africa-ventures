@@ -81,6 +81,26 @@ test('the menu shows Insights only once a piece is published, and an empty insig
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
 });
 
+test('the footer lists the same pages as the menu, so Insights is in it once a piece is published', async ({ page }) => {
+  const footerLink = (p: typeof page) =>
+    p.getByRole('navigation', { name: 'Footer' }).getByRole('link', { name: 'Insights', exact: true });
+  // Footer: Home, then the menu in the same order.
+  const sameAsMenu = async (p: typeof page) => {
+    const menu = await p.locator('#site-nav a').allTextContents();
+    const footer = await p.getByRole('navigation', { name: 'Footer' }).getByRole('link').allTextContents();
+    expect(footer.map((t) => t.trim())).toEqual(['Home', ...menu.map((t) => t.trim())]);
+  };
+
+  await page.goto('/');
+  await expect(footerLink(page)).toHaveCount(realPublished.length ? 1 : 0);
+  await sameAsMenu(page);
+
+  await page.goto(`${FIXTURE}/`);
+  await expect(footerLink(page)).toHaveCount(1);
+  await expect(footerLink(page)).toHaveAttribute('href', '/insights/');
+  await sameAsMenu(page);
+});
+
 test('published pieces are listed newest first, with title, pillar, date and author', async ({ page }) => {
   await page.goto(`${FIXTURE}/insights/`);
   const items = page.getByRole('list', { name: 'Published pieces' }).getByRole('listitem');
