@@ -84,9 +84,9 @@ test('the menu shows Insights only once a piece is published, and an empty insig
 test('the footer lists the same pages as the menu, so Insights is in it once a piece is published', async ({ page }) => {
   const footerLink = (p: typeof page) =>
     p.getByRole('navigation', { name: 'Footer' }).getByRole('link', { name: 'Insights', exact: true });
-  // Footer: Home, then the menu in the same order.
+  // Footer: Home, then the menu's pages in the same order (not the menu's mobile "Build with us" button).
   const sameAsMenu = async (p: typeof page) => {
-    const menu = await p.locator('#site-nav a').allTextContents();
+    const menu = await p.locator('#site-nav li:not(.site-nav__cta-mobile) a').allTextContents();
     const footer = await p.getByRole('navigation', { name: 'Footer' }).getByRole('link').allTextContents();
     expect(footer.map((t) => t.trim())).toEqual(['Home', ...menu.map((t) => t.trim())]);
   };
