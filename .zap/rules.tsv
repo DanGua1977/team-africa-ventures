@@ -1,0 +1,10 @@
+# Weekly ZAP baseline: alerts accepted as by design, each with its reason. One line per rule:
+# id<TAB>IGNORE<TAB>(reason). Tabs, not spaces, three columns, and no blank lines: the scan reads every
+# line that is not a comment. An ignored rule is ignored on every page, so re-read this list whenever
+# the site gains a login, a cookie or a page that is not public. Checked by tests/scan-baseline.spec.ts.
+# Not listed, so still reported: 10055 (the security policy) and 90004 (isolation from other origins),
+# both fixed in server.mjs on 7 Dec 2026, and every rule that has never fired.
+10202	IGNORE	(Absence of Anti-CSRF Tokens: the contact form is public, with no login, session or cookie for a forged request to ride on. server.mjs refuses posts from other origins, limits the rate and has a honeypot. Accepted 7 Dec 2026.)
+10027	IGNORE	(Suspicious Comments: fires on ordinary words such as from and select in page comments and scripts. The pages are public and hold no secrets; gitleaks scans the whole history for those. Accepted 7 Dec 2026.)
+10015	IGNORE	(Re-examine Cache-control Directives: asks for no-store on every page. Pages are public and the same for every visitor, so they are revalidated with no-cache and static files are cached for a day on purpose. Accepted 7 Dec 2026.)
+10049	IGNORE	(Storable and Cacheable Content: informational. Every response is public and identical for all visitors, so shared caches storing it is intended. Accepted 7 Dec 2026.)
