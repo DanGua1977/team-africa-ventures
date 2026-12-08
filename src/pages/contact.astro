@@ -131,7 +131,7 @@ const roleLabel: Record<string, string> = { founders: 'Founder', operators: 'Ope
     a.addEventListener('click', () => setRole(a.dataset.role)),
   );
 
-  // The form posts to /api/contact, which emails the studio inbox. With scripts on, it sends in
+  // The form posts to /api/contact, which emails the info@ inbox. With scripts on, it sends in
   // place and keeps the visitor's text if anything goes wrong; without scripts the browser posts it
   // and lands on /contact/sent/ or /contact/not-sent/.
   form.noValidate = true;

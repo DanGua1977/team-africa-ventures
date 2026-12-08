@@ -67,13 +67,13 @@ Sentence case for everything. No all caps, no italics for emphasis, no underline
 
 Tagline: We build AI-first companies.
 
-One line (160 characters): Team Africa Ventures is an operator-led venture studio in Cape Town, building AI-first companies with founders to replace manual service businesses worldwide.
+One line (160 characters): Team Africa Ventures is an operator-led venture builder in Cape Town, building AI-first companies with founders to replace manual service businesses worldwide.
 
-LinkedIn tagline (120 characters): We build AI-first companies with founders. An operator-led venture studio in Cape Town.
+LinkedIn tagline (120 characters): We build AI-first companies with founders. An operator-led venture builder in Cape Town.
 
 Boilerplate:
 
-Team Africa Ventures is an operator-led venture studio in Cape Town. We build AI-first companies with founders: small senior teams, software doing most of the work, built to replace manual, people-heavy service businesses in markets worldwide.
+Team Africa Ventures is an operator-led venture builder in Cape Town. We build AI-first companies with founders: small senior teams, software doing most of the work, built to replace manual, people-heavy service businesses in markets worldwide.
 
 We build inside the company, not beside it. From before day one through seed, we bring capital, a build team, our AI operating stack and our go-to-market network. We focus on back-office services, customer operations, compliance and admin, and commerce operations.
 

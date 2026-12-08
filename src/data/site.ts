@@ -11,7 +11,7 @@ export const site = {
     { city: 'Como, Italy', countryCode: 'IT' }, // source: Dan, 7 Dec 2026 — "Add Como, Italy as another location for TAV"
   ],
   description:
-    'Team Africa Ventures is an operator-led venture studio in Cape Town, building AI-first companies with founders to replace manual service businesses worldwide.',
+    'Team Africa Ventures is an operator-led venture builder in Cape Town, building AI-first companies with founders to replace manual service businesses worldwide.',
 };
 
 // TAV's profiles on other sites, shown in the footer and named in structured data (`sameAs`) so
@@ -104,7 +104,7 @@ export const audiences = [
   {
     id: 'investors',
     who: 'Co-investors',
-    line: 'You want access to studio-built companies with an operator team already inside them.',
+    line: 'You want access to companies we build, with an operator team already inside them.',
     cta: 'Talk to us',
   },
 ];

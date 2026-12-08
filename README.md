@@ -4,7 +4,7 @@ The public site for Team Africa Ventures. It is a static site built with Astro. 
 
 Pages: Home, How we build (`/approach/`), Portfolio, Team, Contact and a 404 page.
 
-Positioning (v2, 24 Nov 2026): an operator-led venture studio that builds AI-first companies with founders. The companies run with minimal headcount and are built to replace manual, people-heavy service incumbents globally.
+Positioning (v2, 24 Nov 2026): an operator-led venture builder that builds AI-first companies with founders. The companies run with minimal headcount and are built to replace manual, people-heavy service incumbents globally.
 
 ## Run it locally
 
@@ -24,8 +24,8 @@ You can change all the words and figures without touching layout code.
 |---|---|
 | Email, city, track record, the three audience paths | `src/data/site.ts` |
 | Portfolio companies | `src/data/portfolio.ts` |
-| Partners, studio team and bios | `src/data/team.ts` |
-| Thesis, at-a-glance profile, studio vs fund, focus areas, process, criteria | `src/data/approach.ts` |
+| Partners, build team and bios | `src/data/team.ts` |
+| Thesis, at-a-glance profile, builder vs fund, focus areas, process, criteria | `src/data/approach.ts` |
 | Team photos | `public/images/team/` (square JPG, at least 800px) |
 
 Each entry records its source. Anything unconfirmed is marked `⚠ VERIFY` and listed in `docs/OPEN_QUESTIONS.md`.
@@ -80,7 +80,7 @@ Railway's older `railway.json` / `railway.toml` config files are deprecated and 
   - the record figures count up once, and the buyers' names move past in a band with a pause button;
   - outline buttons and the "Start here" cards fill from the bottom on hover.
   - Nothing is hidden without JavaScript: reveals only switch on when a script in the page head adds `js-motion`.
-- **How we build** holds the details: the at-a-glance profile, the studio-versus-fund comparison, commitments, the process and the criteria.
+- **How we build** holds the details: the at-a-glance profile, the builder-versus-fund comparison, commitments, the process and the criteria.
 - **Machine-readable:** `/llms.txt` gives AI assistants a plain-text summary, and every page carries Organization and portfolio schema.
 - **Logo:** the flat vector mark is in `src/components/Mark.astro`: lines in the text colour, a solid ember seed. The process stages on How we build show it one part at a time.
 - **Social card and icons:** run `node scripts/render-brand-assets.mjs` to regenerate them.

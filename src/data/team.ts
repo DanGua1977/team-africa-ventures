@@ -49,7 +49,7 @@ export const team: Person[] = [
     name: 'Igor Miazek',
     role: 'Engineering and architecture',
     bio: [
-      'Igor works on architecture, security and data engineering for studio builds, and joins client calls when the work gets technical.',
+      'Igor works on architecture, security and data engineering for TAV builds, and joins client calls when the work gets technical.',
     ],
     linkedin: 'https://www.linkedin.com/in/igormiazek/',
   },
@@ -57,7 +57,7 @@ export const team: Person[] = [
     name: 'Tala Flaifel',
     role: 'AI engineering',
     bio: [
-      'Tala builds the studio\'s AI tools, from lead generation to proposal builders and partner systems, taking each from first prototype to production.',
+      'Tala builds TAV\'s AI tools, from lead generation to proposal builders and partner systems, taking each from first prototype to production.',
     ],
     linkedin: 'https://www.linkedin.com/in/tala-flaifel/',
   },

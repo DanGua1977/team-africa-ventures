@@ -21,7 +21,7 @@ interface Props {
 }
 
 const { title, description = site.description, footerCta = true, noindex = false, schema = [], ogType = 'website' } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | AI-first venture studio`;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | AI-first venture builder`;
 const base = Astro.site ?? site.url;
 const canonical = new URL(Astro.url.pathname, base).toString();
 const ogImage = new URL('/og.png', base).toString();
@@ -60,7 +60,7 @@ const jsonLd = {
         addressCountry: l.countryCode,
       })),
       areaServed: 'Worldwide',
-      knowsAbout: ['Venture studio', 'AI-first companies', 'Early-stage investing', 'Service automation'],
+      knowsAbout: ['Venture building', 'AI-first companies', 'Early-stage investing', 'Service automation'],
       founder: founders.map((p) => ({ '@type': 'Person', name: p.name, jobTitle: p.role })),
       slogan: 'We build AI-first companies that replace service incumbents.',
     },
