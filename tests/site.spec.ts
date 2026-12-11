@@ -67,7 +67,7 @@ test('track record shows the current figures', async ({ page }) => {
 test('llms.txt is served for AI assistants', async ({ request }) => {
   const res = await request.get('/llms.txt');
   expect(res.status()).toBe(200);
-  expect(await res.text()).toContain('venture studio');
+  expect(await res.text()).toContain('venture builder');
 });
 
 test('portfolio filter shows only exits', async ({ page }) => {

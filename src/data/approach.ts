@@ -1,4 +1,5 @@
-// How TAV works, AI-first studio model. Source: Dan, 24 Nov 2026 ("AI first with minimal headcount
+// How TAV works, AI-first venture builder model. Called a venture builder, not a venture studio, since
+// 8 Dec 2026 (Wayne: "technically we're not" a studio). Source: Dan, 24 Nov 2026 ("AI first with minimal headcount
 // that will replace incumbent services, manual people-oriented businesses globally ... vs funding we
 // more so look to build and internally develop with founders"), plus the process and criteria from
 // the original deck and live site.
@@ -24,7 +25,7 @@ export const thesis = {
 
 // At-a-glance profile, in the format founders use to compare investors.
 export const profile = [
-  { term: 'Model', detail: 'Venture studio. We build companies with founders, then fund what works.' },
+  { term: 'Model', detail: 'Venture builder. We build companies with founders, then fund what works.' },
   { term: 'Stage', detail: 'Before day one through seed.' },
   {
     term: 'What we commit',
@@ -76,7 +77,7 @@ export const bestFor = [
 
 export const commitments = [
   { title: 'Capital', body: 'Early capital from people who have raised money and sold companies themselves.' },
-  { title: 'Co-builders', body: 'Partners and a studio team who ship the first version with you.' },
+  { title: 'Co-builders', body: 'Partners and a build team who ship the first version with you.' },
   { title: 'AI operating stack', body: 'The agents, workflows and playbooks we run on our own companies, from day one.' },
   // Source for "since 2010" and the four channels: src/data/portfolio.ts — Twangoo (group buying, 2010),
   // Glambox (subscription), 5 Ounces and Hyperli (marketplaces), Conversio (marketing automation).
@@ -102,13 +103,13 @@ export const stages = [
   },
   {
     title: 'Build AI-first, with a founder',
-    summary: 'We decide whether to build in the studio or partner, then ship version one together.',
+    summary: 'We decide whether to build in-house or partner, then ship version one together.',
     questions: [
-      'Will building in the studio or partnering give the company the better chance?',
+      'Will building in-house or partnering give the company the better chance?',
       'Sit with buyers in the market before writing any code.',
       'Put a small, A-grade core team in place.',
       'Set the measures that matter: revenue per person, gross margin, time to serve a customer.',
-      'Studio and founding team launch the business side by side.',
+      'Our build team and the founding team launch the business side by side.',
     ],
   },
   {
