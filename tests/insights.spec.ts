@@ -204,7 +204,30 @@ test('article 1 is published under Team Africa Ventures and credits the organisa
   const article = nodes.find((n: { '@type': string }) => n['@type'] === 'Article');
   expect(article.author).toEqual({ '@id': `${SITE}/#org` });
   await page.goto('/insights/');
+  await expect(page.getByRole('list', { name: 'Published pieces' })).toContainText('We build AI-first companies.');
+});
+
+// Article 2 goes out on 15 Dec 2026 under the company's name, newest first, linking back to article 1 and the
+// approach page, and calling TAV a venture builder (Dan, 12 Dec 2026).
+test('article 2 is published under Team Africa Ventures, lists first and links to our positions', async ({ page }) => {
+  const res = await page.goto('/insights/one-person-billion-dollar-company/');
+  expect(res?.status()).toBe(200);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'The one-person billion-dollar company changes how we invest.',
+  );
+  const main = page.locator('main');
+  await expect(main).toContainText('By Team Africa Ventures');
+  await expect(main).toContainText('venture builder');
+  await expect(main).not.toContainText('VERIFY');
+  await expect(main.locator('a[href="/insights/we-build-ai-first-companies/"]')).toHaveCount(1);
+  await expect(main.locator('a[href="/approach/"]').first()).toBeVisible();
+  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const nodes = blocks.flatMap((b) => JSON.parse(b)['@graph'] ?? [JSON.parse(b)]);
+  const article = nodes.find((n: { '@type': string }) => n['@type'] === 'Article');
+  expect(article.author).toEqual({ '@id': `${SITE}/#org` });
+  expect(article.datePublished).toBe('2026-12-15');
+  await page.goto('/insights/');
   await expect(page.getByRole('list', { name: 'Published pieces' }).getByRole('listitem').first()).toContainText(
-    'We build AI-first companies.',
+    'The one-person billion-dollar company',
   );
 });
