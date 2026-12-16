@@ -40,4 +40,36 @@ export const insightSources: Record<string, InsightSource[]> = {
       source: 'Greg Isenberg on X, 21 Feb 2026',
     },
   ],
+  'a16z-big-ideas-2027': [
+    {
+      claim: 'Fabrizio Serafini (a16z Apps): most AI applications rely on prompts, skill files and fixed logic, so the same mistakes repeat; prediction of the self-improving harness, where failures become regression tests and new evals',
+      url: 'https://www.a16z.news/p/big-ideas-2027-part-1',
+      source: 'a16z New Media, "Big Ideas 2027: Part 1", 16 Dec 2026',
+    },
+    {
+      claim: 'Seema Amble (a16z Apps): every team operates like engineering; it starts with areas that can be scored; teams can try 1000x more ideas',
+      url: 'https://www.a16z.news/p/big-ideas-2027-part-1',
+      source: 'a16z New Media, "Big Ideas 2027: Part 1", 16 Dec 2026',
+    },
+    {
+      claim: 'Angela Strange and James da Costa (a16z Apps): an insurer with 50 years of claims, decisions and judgment has something no lab can replicate; enterprises will take back ownership of their intelligence and need vertically focused startup partners',
+      url: 'https://www.a16z.news/p/big-ideas-2027-part-1',
+      source: 'a16z New Media, "Big Ideas 2027: Part 1", 16 Dec 2026',
+    },
+    {
+      claim: 'Jess Leão (a16z American Dynamism): cost down everything; question every requirement, delete parts, commit to enough volume for the learning curve',
+      url: 'https://www.a16z.news/p/big-ideas-2027-part-1',
+      source: 'a16z New Media, "Big Ideas 2027: Part 1", 16 Dec 2026',
+    },
+    {
+      claim: 'Shangda Xu (a16z Growth): if a working prototype is cheaper, a product for a few hundred customers can suddenly make sense',
+      url: 'https://www.a16z.news/p/big-ideas-2027-part-1',
+      source: 'a16z New Media, "Big Ideas 2027: Part 1", 16 Dec 2026',
+    },
+    {
+      claim: 'Troy Kirwin (a16z Speedrun): bits are the wedge, atoms are the prize; vertical startups sold software, then knowledge work, next the machines that do the physical work',
+      url: 'https://www.a16z.news/p/big-ideas-2027-part-1',
+      source: 'a16z New Media, "Big Ideas 2027: Part 1", 16 Dec 2026',
+    },
+  ],
 };
