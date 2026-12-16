@@ -209,7 +209,7 @@ test('article 1 is published under Team Africa Ventures and credits the organisa
 
 // Article 2 goes out on 15 Dec 2026 under the company's name, newest first, linking back to article 1 and the
 // approach page, and calling TAV a venture builder (Dan, 12 Dec 2026).
-test('article 2 is published under Team Africa Ventures, lists first and links to our positions', async ({ page }) => {
+test('article 2 is published under Team Africa Ventures, is listed and links to our positions', async ({ page }) => {
   const res = await page.goto('/insights/one-person-billion-dollar-company/');
   expect(res?.status()).toBe(200);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
@@ -227,7 +227,8 @@ test('article 2 is published under Team Africa Ventures, lists first and links t
   expect(article.author).toEqual({ '@id': `${SITE}/#org` });
   expect(article.datePublished).toBe('2026-12-15');
   await page.goto('/insights/');
-  await expect(page.getByRole('list', { name: 'Published pieces' }).getByRole('listitem').first()).toContainText(
+  // No longer first once article 3 is out (11 Jan 2027), so this checks it is listed.
+  await expect(page.getByRole('list', { name: 'Published pieces' })).toContainText(
     'The one-person billion-dollar company',
   );
 });
