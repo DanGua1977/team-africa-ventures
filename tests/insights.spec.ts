@@ -259,3 +259,31 @@ test('article 3 is published under Team Africa Ventures, lists first and links i
     "a16z's Big Ideas 2027",
   );
 });
+
+// Article 4 goes out on Mon 18 Jan 2027 under the company's name: TAV's read of a16z's "Big Ideas 2027: Part 2",
+// newest first, linking the a16z source, article 3, article 2 and the approach page, and calling TAV a venture
+// builder (Dan, 21 Dec 2026).
+test('article 4 is published under Team Africa Ventures, lists first and links its source and our positions', async ({ page }) => {
+  const res = await page.goto('/insights/a16z-big-ideas-2027-founders/');
+  expect(res?.status()).toBe(200);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    "a16z's new founder class still needs skin in the game.",
+  );
+  const main = page.locator('main');
+  await expect(main).toContainText('By Team Africa Ventures');
+  await expect(main).toContainText('venture builder');
+  await expect(main).not.toContainText('VERIFY');
+  await expect(main.locator('a[href="https://www.a16z.news/p/big-ideas-2027-part-2"]').first()).toBeVisible();
+  await expect(main.locator('a[href="/insights/a16z-big-ideas-2027/"]')).toHaveCount(1);
+  await expect(main.locator('a[href="/insights/one-person-billion-dollar-company/"]')).toHaveCount(1);
+  await expect(main.locator('a[href="/approach/"]').first()).toBeVisible();
+  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const nodes = blocks.flatMap((b) => JSON.parse(b)['@graph'] ?? [JSON.parse(b)]);
+  const article = nodes.find((n: { '@type': string }) => n['@type'] === 'Article');
+  expect(article.author).toEqual({ '@id': `${SITE}/#org` });
+  expect(article.datePublished).toBe('2027-01-18');
+  await page.goto('/insights/');
+  await expect(page.getByRole('list', { name: 'Published pieces' }).getByRole('listitem').first()).toContainText(
+    "a16z's new founder class",
+  );
+});
