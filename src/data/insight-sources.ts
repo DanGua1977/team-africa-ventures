@@ -72,4 +72,41 @@ export const insightSources: Record<string, InsightSource[]> = {
       source: 'a16z New Media, "Big Ideas 2027: Part 1", 16 Dec 2026',
     },
   ],
+  'a16z-big-ideas-2027-founders': [
+    {
+      claim: 'Marcus Segal (a16z Speedrun): build with customers, not for them; a working prototype in a weekend; pitch thirty prospects, ten say yes, three pay, one rolls out; AI made building cheap, knowing what to build is the hard part',
+      url: 'https://www.a16z.news/p/big-ideas-2027-part-2',
+      source: 'a16z New Media, "Big Ideas 2027: Part 2", 16 Dec 2026',
+    },
+    {
+      claim: 'Jacqueline Young (a16z Speedrun): revenue is the new pre-seed; the median AI company they meet has paying customers before it raises; two thirds of seed deals arrive by introduction; the numbers earn the meeting',
+      url: 'https://www.a16z.news/p/big-ideas-2027-part-2',
+      source: 'a16z New Media, "Big Ideas 2027: Part 2", 16 Dec 2026',
+    },
+    {
+      claim: 'Andrew Lee (a16z Speedrun): the fundraise becomes a function call; hearing first is worth less and judging well is worth everything',
+      url: 'https://www.a16z.news/p/big-ideas-2027-part-2',
+      source: 'a16z New Media, "Big Ideas 2027: Part 2", 16 Dec 2026',
+    },
+    {
+      claim: 'Emily Bennett (a16z Speedrun): your agents don\'t have skin in the game; more solo founders apply each cycle; an agent has no stake in whether you listen',
+      url: 'https://www.a16z.news/p/big-ideas-2027-part-2',
+      source: 'a16z New Media, "Big Ideas 2027: Part 2", 16 Dec 2026',
+    },
+    {
+      claim: 'Tom Hammer (a16z Speedrun): specialists will win in AI-native startups; agents let specialists operate as generalists',
+      url: 'https://www.a16z.news/p/big-ideas-2027-part-2',
+      source: 'a16z New Media, "Big Ideas 2027: Part 2", 16 Dec 2026',
+    },
+    {
+      claim: 'Kenan Saleh (a16z Speedrun): AI will bring the rest of the offline world online; every business has a phone number or an email address',
+      url: 'https://www.a16z.news/p/big-ideas-2027-part-2',
+      source: 'a16z New Media, "Big Ideas 2027: Part 2", 16 Dec 2026',
+    },
+    {
+      claim: 'Joel de la Garza (a16z Infra): security is the new moat; features can be copied, customer trust is the primary way to grow and protect a business',
+      url: 'https://www.a16z.news/p/big-ideas-2027-part-2',
+      source: 'a16z New Media, "Big Ideas 2027: Part 2", 16 Dec 2026',
+    },
+  ],
 };
