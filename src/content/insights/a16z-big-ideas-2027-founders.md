@@ -1,12 +1,12 @@
 ---
 title: a16z's new founder class still needs skin in the game.
 description: a16z's Big Ideas 2027 say revenue is the new pre-seed and agents can do a team's work. What still needs people, from a venture builder in Cape Town.
-date: 2027-01-18
+date: 2026-12-22
 author: Team Africa Ventures
 pillar: Thesis
 ---
 
-Last week we wrote about [the companies that learn](/insights/a16z-big-ideas-2027/), drawn from the first half of Andreessen Horowitz's predictions for 2027. The second half, [Big Ideas 2027: Part 2](https://www.a16z.news/p/big-ideas-2027-part-2), covers security, consumer products and a section its partners call the new founder class.
+In our last piece we wrote about [the companies that learn](/insights/a16z-big-ideas-2027/), drawn from the first half of Andreessen Horowitz's predictions for 2027. The second half, [Big Ideas 2027: Part 2](https://www.a16z.news/p/big-ideas-2027-part-2), covers security, consumer products and a section its partners call the new founder class.
 
 That section is about how companies get started, which is the part of the work we do every week. Most of it, we agree with. One essay in it describes, better than we have, why a founder with a fleet of agents still should not build alone.
 

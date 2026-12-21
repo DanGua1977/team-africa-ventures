@@ -259,7 +259,7 @@ test('article 3 is published under Team Africa Ventures, is listed and links its
   await expect(page.getByRole('list', { name: 'Published pieces' })).toContainText("a16z's Big Ideas 2027");
 });
 
-// Article 4 goes out on Mon 18 Jan 2027 under the company's name: TAV's read of a16z's "Big Ideas 2027: Part 2",
+// Article 4 is deployed with article 3 on 21 Dec 2026 and dated Tue 22 Dec, so it lists first (Dan, 21 Dec), under the company's name: TAV's read of a16z's "Big Ideas 2027: Part 2",
 // newest first, linking the a16z source, article 3, article 2 and the approach page, and calling TAV a venture
 // builder (Dan, 21 Dec 2026).
 test('article 4 is published under Team Africa Ventures, lists first and links its source and our positions', async ({ page }) => {
@@ -280,7 +280,7 @@ test('article 4 is published under Team Africa Ventures, lists first and links i
   const nodes = blocks.flatMap((b) => JSON.parse(b)['@graph'] ?? [JSON.parse(b)]);
   const article = nodes.find((n: { '@type': string }) => n['@type'] === 'Article');
   expect(article.author).toEqual({ '@id': `${SITE}/#org` });
-  expect(article.datePublished).toBe('2027-01-18');
+  expect(article.datePublished).toBe('2026-12-22');
   await page.goto('/insights/');
   await expect(page.getByRole('list', { name: 'Published pieces' }).getByRole('listitem').first()).toContainText(
     "a16z's new founder class",
