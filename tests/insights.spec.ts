@@ -236,7 +236,7 @@ test('article 2 is published under Team Africa Ventures, is listed and links to 
 // Article 3 goes out on Mon 11 Jan 2027 under the company's name: TAV's read of a16z's "Big Ideas 2027: Part 1",
 // newest first, linking the a16z source, article 2 and the approach page, and calling TAV a venture builder
 // (Dan, 16 Dec 2026).
-test('article 3 is published under Team Africa Ventures, lists first and links its source and our positions', async ({ page }) => {
+test('article 3 is published under Team Africa Ventures, is listed and links its source and our positions', async ({ page }) => {
   const res = await page.goto('/insights/a16z-big-ideas-2027/');
   expect(res?.status()).toBe(200);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
@@ -255,9 +255,8 @@ test('article 3 is published under Team Africa Ventures, lists first and links i
   expect(article.author).toEqual({ '@id': `${SITE}/#org` });
   expect(article.datePublished).toBe('2027-01-11');
   await page.goto('/insights/');
-  await expect(page.getByRole('list', { name: 'Published pieces' }).getByRole('listitem').first()).toContainText(
-    "a16z's Big Ideas 2027",
-  );
+  // No longer first once article 4 is out (18 Jan 2027), so this checks it is listed.
+  await expect(page.getByRole('list', { name: 'Published pieces' })).toContainText("a16z's Big Ideas 2027");
 });
 
 // Article 4 goes out on Mon 18 Jan 2027 under the company's name: TAV's read of a16z's "Big Ideas 2027: Part 2",
