@@ -1,7 +1,7 @@
 ---
 title: a16z's Big Ideas 2027 point at companies that learn.
 description: Five of a16z's Big Ideas for 2027 describe AI companies that learn from their own work. What they mean for a venture builder in Cape Town.
-date: 2027-01-11
+date: 2026-12-21
 author: Team Africa Ventures
 pillar: Thesis
 ---
